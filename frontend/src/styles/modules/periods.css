@@ -1,0 +1,78 @@
+@layer components {
+  /* ============================================================
+   * Periods module: year structure tree and school-day calendar
+   * (root .mod-periods, combined with .mod-academic on /periods).
+   * @author Fanny Mayorga | @date 08-10-2026
+   * ============================================================ */
+
+  /* ---------- TAB SWITCH (structure / calendar) ---------- */
+  .mod-periods .ed-periodos-tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-subtle);
+    border-radius: var(--radius-pill);
+    padding: var(--space-2xs);
+  }
+
+  .mod-periods .ed-periodos-tab {
+    border-radius: var(--radius-pill);
+    padding: var(--space-2xs) var(--space-md);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: var(--transition-fast);
+    cursor: pointer;
+  }
+
+  .mod-periods .ed-periodos-tab:hover {
+    color: var(--text-main);
+    background-color: var(--primary-tint-10);
+  }
+
+  .mod-periods .ed-periodos-tab[aria-selected='true'] {
+    background-color: var(--primary);
+    color: var(--text-on-primary);
+  }
+
+  /* ---------- PERIOD TREE ---------- */
+  .mod-periods .ed-table__row--hija {
+    background-color: var(--bg-subtle);
+  }
+
+  .mod-periods .ed-table__row--hija:hover {
+    background-color: var(--primary-tint-6);
+  }
+
+  .mod-periods .ed-periodo-hijo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+    padding-left: var(--space-lg);
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  /* ---------- CALENDAR PANEL ---------- */
+  .mod-periods .ed-calendar {
+    width: 100%;
+  }
+
+  .mod-periods .ed-calendario-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  .mod-periods .ed-calendario-conteos .ed-table__th,
+  .mod-periods .ed-calendario-conteos .ed-table__td {
+    text-align: center;
+  }
+
+  .mod-periods .ed-calendario-conteos .ed-table__th:first-child,
+  .mod-periods .ed-calendario-conteos .ed-table__td:first-child {
+    text-align: left;
+  }
+}

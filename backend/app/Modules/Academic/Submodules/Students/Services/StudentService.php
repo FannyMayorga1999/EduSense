@@ -5,6 +5,7 @@ namespace App\Modules\Academic\Submodules\Students\Services;
 use App\Modules\Academic\Models\AcademicTerm;
 use App\Modules\Academic\Models\Course;
 use App\Modules\Academic\Models\Enrollment;
+use App\Modules\Academic\Models\Parallel;
 use App\Modules\Academic\Submodules\Students\Models\Student;
 use App\Modules\Psychopedagogic\Services\PsychopedagogicEvaluationService;
 use Illuminate\Database\Eloquent\Builder;
@@ -40,6 +41,7 @@ class StudentService
         'psychopedagogicRecords',
         'diagnostics',
         'diagnostics.neeCategory:id,name',
+        'socioeconomicForm:id,student_id,status,submitted_at',
     ];
 
     /**
@@ -171,16 +173,49 @@ class StudentService
     }
 
     /**
-     * Bulk updates the parallel of multiple students' enrollments.
+     * Bulk updates the parallel of multiple students' enrollments, keeping the
+     * legacy string and the structured parallel in sync.
      *
      * @param  array<int>  $studentIds
      */
     public function bulkUpdateParallel(array $studentIds, ?string $parallel): int
     {
-        return Enrollment::query()
+        $termId = (int) AcademicTerm::query()->where('is_current', true)->value('id');
+
+        if ($termId === 0) {
+            return 0;
+        }
+
+        $enrollments = Enrollment::query()
             ->whereIn('student_id', $studentIds)
-            ->where('term_id', AcademicTerm::query()->where('is_current', true)->value('id'))
-            ->update(['parallel' => $parallel]);
+            ->where('term_id', $termId)
+            ->get(['id', 'course_id', 'term_id']);
+
+        foreach ($enrollments->groupBy('course_id') as $courseGroup) {
+            $parallelId = $this->resolveParallelId($courseGroup->first()->course_id, $termId, $parallel);
+
+            Enrollment::query()
+                ->whereIn('id', $courseGroup->pluck('id'))
+                ->update(['parallel' => $parallel, 'parallel_id' => $parallelId]);
+        }
+
+        return $enrollments->count();
+    }
+
+    /**
+     * Resolves (reusing or creating) the parallel of a course and term, or null
+     * when the assignment is cleared.
+     */
+    private function resolveParallelId(int $courseId, int $termId, ?string $parallel): ?int
+    {
+        if ($parallel === null || $parallel === '') {
+            return null;
+        }
+
+        return Parallel::query()->firstOrCreate(
+            ['course_id' => $courseId, 'term_id' => $termId, 'name' => $parallel],
+            ['is_active' => true],
+        )->id;
     }
 
     /**

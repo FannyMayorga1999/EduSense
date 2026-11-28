@@ -38,6 +38,26 @@ class MenuIndexTest extends TestCase
         $this->assertSame(['users', 'roles', 'ajustes'], $this->collectKeys($settings['children']));
     }
 
+    public function test_administrator_sees_the_new_academic_entries(): void
+    {
+        Sanctum::actingAs($this->user('admin@edusense.local'));
+
+        $response = $this->getJson('/api/v1/menus')->assertOk();
+
+        $academic = collect($response->json('data'))->firstWhere('key', 'section_academic');
+        $keys = $this->collectKeys($academic['children'] ?? []);
+
+        $this->assertContains('periods', $keys);
+        $this->assertContains('enrollments', $keys);
+        $this->assertContains('socioeconomic', $keys);
+
+        $periods = collect($academic['children'])->firstWhere('key', 'periods');
+
+        $this->assertSame('menu.periods', $periods['label_key']);
+        $this->assertSame('/periods', $periods['route']);
+        $this->assertSame('calendar_range', $periods['icon']);
+    }
+
     public function test_teacher_gets_only_the_permitted_sections(): void
     {
         Sanctum::actingAs($this->user('profesor@edusense.local'));

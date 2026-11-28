@@ -1,0 +1,65 @@
+@layer components {
+  /* ============================================================
+   * Enrollments module: structured parallels listing and roster
+   * modal with bulk assignment (root .mod-academic on /enrollments).
+   * @author Fanny Mayorga | @date 08-10-2026
+   * ============================================================ */
+
+  /* ---------- ROSTER MODAL ---------- */
+  .ed-subtitulo {
+    margin-bottom: var(--space-xs);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .ed-lista-roster {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    max-height: 18rem;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    padding: var(--space-xs);
+  }
+
+  .ed-lista-roster__item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    border-radius: var(--radius-sm);
+    padding: var(--space-2xs) var(--space-xs);
+    font-size: 0.875rem;
+  }
+
+  .ed-lista-roster__item:hover {
+    background-color: var(--primary-tint-6);
+  }
+
+  .ed-lista-roster__nombre {
+    font-weight: 500;
+    color: var(--text-main);
+  }
+
+  .ed-lista-roster__doc {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+  }
+
+  .ed-seleccion-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding: var(--space-xs) 0;
+  }
+
+  /* ---------- PARALLELS TOOLBAR FILTERS ---------- */
+  .mod-academic .ed-toolbar__acciones .ed-select {
+    min-width: 12rem;
+  }
+}

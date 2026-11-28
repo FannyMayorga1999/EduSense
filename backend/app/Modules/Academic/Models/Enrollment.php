@@ -14,9 +14,10 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *
  * @property string $status
  * @property string|null $parallel
+ * @property int|null $parallel_id
  * @property string|null $enrolled_at
  */
-#[Fillable(['student_id', 'course_id', 'term_id', 'status', 'parallel', 'enrolled_at'])]
+#[Fillable(['student_id', 'course_id', 'term_id', 'status', 'parallel', 'parallel_id', 'enrolled_at'])]
 class Enrollment extends Model
 {
     /** @use HasFactory<EnrollmentFactory> */
@@ -68,6 +69,16 @@ class Enrollment extends Model
      */
     public function term(): BelongsTo
     {
-        return $this->belongsTo(AcademicTerm::class);
+        return $this->belongsTo(AcademicTerm::class, 'term_id');
+    }
+
+    /**
+     * The structured parallel of the enrollment (the legacy string is the `parallel` column).
+     *
+     * @return BelongsTo<Parallel, $this>
+     */
+    public function structuredParallel(): BelongsTo
+    {
+        return $this->belongsTo(Parallel::class, 'parallel_id');
     }
 }

@@ -31,6 +31,7 @@ class UpdateEnrollmentRequest extends FormRequest
             'course_id' => ['sometimes', 'integer', Rule::exists('aca_courses', 'id')],
             'status' => ['sometimes', Rule::in(['active', 'completed', 'retired'])],
             'enrolled_at' => ['nullable', 'date'],
+            'parallel_id' => ['sometimes', 'nullable', 'integer', Rule::exists('aca_parallels', 'id')],
         ];
     }
 }

@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use App\Modules\Academic\Models\AcademicTerm;
 use App\Modules\Academic\Models\Course;
+use App\Modules\Academic\Models\Period;
+use App\Modules\Academic\Models\SchoolDay;
 use App\Modules\System\Models\User;
 use Database\Seeders\RolePermissionSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -140,5 +142,78 @@ class AcademicTermModuleTest extends TestCase
             ->assertOk();
 
         $this->assertDatabaseMissing('aca_academic_terms', ['id' => $term->id]);
+    }
+
+    public function test_term_with_periods_or_school_days_cannot_be_deleted(): void
+    {
+        Sanctum::actingAs($this->admin);
+
+        $term = AcademicTerm::factory()->create(['name' => '2026-2027']);
+
+        $period = Period::factory()->create([
+            'term_id' => $term->id,
+            'start_date' => '2026-09-01',
+            'end_date' => '2026-12-31',
+        ]);
+
+        $this->deleteJson("/api/v1/academic/terms/{$term->id}")->assertUnprocessable();
+        $this->assertDatabaseHas('aca_academic_terms', ['id' => $term->id]);
+
+        $period->delete();
+
+        SchoolDay::query()->create(['term_id' => $term->id, 'date' => '2026-09-01', 'type' => 'school_day']);
+
+        $this->deleteJson("/api/v1/academic/terms/{$term->id}")->assertUnprocessable();
+        $this->assertDatabaseHas('aca_academic_terms', ['id' => $term->id]);
+    }
+
+    public function test_structure_returns_sub_periods_and_calendar_summary(): void
+    {
+        Sanctum::actingAs($this->admin);
+
+        $term = AcademicTerm::factory()->create([
+            'name' => '2026-2027',
+            'start_date' => '2026-09-01',
+            'end_date' => '2027-08-31',
+        ]);
+
+        $quimester = Period::factory()->create([
+            'term_id' => $term->id,
+            'name' => 'Quimestre 1',
+            'sequence' => 1,
+            'start_date' => '2026-09-01',
+            'end_date' => '2026-12-31',
+        ]);
+        Period::factory()->within($quimester)->create(['name' => 'Parcial 1', 'sequence' => 1]);
+        Period::factory()->create([
+            'term_id' => $term->id,
+            'name' => 'Quimestre 2',
+            'sequence' => 2,
+            'start_date' => '2027-01-01',
+            'end_date' => '2027-08-31',
+        ]);
+
+        SchoolDay::query()->create(['term_id' => $term->id, 'date' => '2026-09-01', 'type' => 'school_day']);
+        SchoolDay::query()->create(['term_id' => $term->id, 'date' => '2026-09-05', 'type' => 'holiday']);
+        SchoolDay::query()->create(['term_id' => $term->id, 'date' => '2026-10-09', 'type' => 'special']);
+
+        $this->getJson("/api/v1/academic/terms/{$term->id}/structure")
+            ->assertOk()
+            ->assertJsonPath('data.term.name', '2026-2027')
+            ->assertJsonCount(2, 'data.periods')
+            ->assertJsonPath('data.periods.0.name', 'Quimestre 1')
+            ->assertJsonPath('data.periods.0.children.0.name', 'Parcial 1')
+            ->assertJsonPath('data.calendar.school_day', 1)
+            ->assertJsonPath('data.calendar.holiday', 1)
+            ->assertJsonPath('data.calendar.special', 1);
+    }
+
+    public function test_teacher_can_view_the_structure(): void
+    {
+        Sanctum::actingAs($this->teacher);
+
+        $term = AcademicTerm::factory()->create(['name' => '2026-2027']);
+
+        $this->getJson("/api/v1/academic/terms/{$term->id}/structure")->assertOk();
     }
 }

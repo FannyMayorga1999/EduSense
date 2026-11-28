@@ -17,6 +17,7 @@ import {
   Check,
 } from 'lucide-react'
 import type { StudentDetail } from '../types'
+import { Link } from 'react-router-dom'
 import { formatDate } from '@/shared/utils/format'
 import { lockScroll, unlockScroll } from '@/shared/utils/scrollLock'
 import Badge from '@/shared/components/ui/Badge'
@@ -387,6 +388,55 @@ export default function StudentDetailDrawer({
                     </div>
                   </section>
                 )}
+
+                {/* Socioeconomic form */}
+                <section className="mb-6">
+                  <h4 className="mb-3 flex items-center gap-2 text-sm font-semibold text-stone-700 dark:text-stone-300">
+                    <FileText className="h-4 w-4" />
+                    {t('socioeconomic.title')}
+                  </h4>
+                  <div className="grid grid-cols-1 gap-3 rounded-lg border border-stone-200 bg-stone-50 p-4 dark:border-stone-700 dark:bg-stone-800/50 sm:grid-cols-2">
+                    <div>
+                      <p className="text-xs text-stone-500 dark:text-stone-400">
+                        {t('socioeconomic.table.status')}
+                      </p>
+                      <p className="mt-1 text-sm font-medium text-stone-900 dark:text-white">
+                        {student.socioeconomic_form == null ? (
+                          <span className="text-stone-400 dark:text-stone-500">
+                            {t('socioeconomic.drawer.no_form')}
+                          </span>
+                        ) : student.socioeconomic_form.status === 'submitted' ? (
+                          <Badge tone="emerald">{t('socioeconomic.status.submitted')}</Badge>
+                        ) : (
+                          <Badge tone="sky">{t('socioeconomic.status.draft')}</Badge>
+                        )}
+                      </p>
+                    </div>
+
+                    {student.socioeconomic_form != null && (
+                      <div>
+                        <p className="text-xs text-stone-500 dark:text-stone-400">
+                          {t('socioeconomic.table.submitted_at')}
+                        </p>
+                        <p className="text-sm font-medium text-stone-900 dark:text-white">
+                          {formatDate(student.socioeconomic_form.submitted_at)}
+                        </p>
+                      </div>
+                    )}
+
+                    {student.socioeconomic_form != null && (
+                      <div className="sm:col-span-2">
+                        <Link
+                          to={`/socioeconomic/${student.socioeconomic_form.id}`}
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary-600 transition hover:text-primary-700 hover:underline dark:text-primary-400"
+                        >
+                          <FileText className="h-3.5 w-3.5" />
+                          {t('socioeconomic.actions.view')}
+                        </Link>
+                      </div>
+                    )}
+                  </div>
+                </section>
 
                 {/* Health Information */}
                 {student.medical_conditions && (

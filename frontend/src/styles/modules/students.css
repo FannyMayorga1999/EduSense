@@ -271,15 +271,4 @@
     font-weight: 500;
     color: var(--text-main);
   }
-
-  /* ---------- COMPACT FILTERS (2px smaller) ---------- */
-  .mod-students .ed-panel--filtros .ed-input,
-  .mod-students .ed-panel--filtros .ed-select {
-    padding-block: 10px;
-  }
-
-  .mod-students .ed-panel--filtros .ed-multiselect__trigger {
-    min-height: 46px;
-    padding-block: 10px;
-  }
 }

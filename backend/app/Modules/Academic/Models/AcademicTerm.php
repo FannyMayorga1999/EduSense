@@ -60,4 +60,24 @@ class AcademicTerm extends Model
     {
         return $this->hasMany(Grade::class, 'term_id');
     }
+
+    /**
+     * The sub-periods (quimesters/trimesters and partials) of this term.
+     *
+     * @return HasMany<Period, $this>
+     */
+    public function periods(): HasMany
+    {
+        return $this->hasMany(Period::class, 'term_id');
+    }
+
+    /**
+     * The school-day calendar entries of this term.
+     *
+     * @return HasMany<SchoolDay, $this>
+     */
+    public function schoolDays(): HasMany
+    {
+        return $this->hasMany(SchoolDay::class, 'term_id');
+    }
 }

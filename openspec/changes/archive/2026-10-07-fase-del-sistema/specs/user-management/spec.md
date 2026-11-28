@@ -1,6 +1,10 @@
 # Spec Delta
 
-## MODIFIED Requirements
+## Purpose
+
+Administer platform users with their profile, roles, and account settings from the administration area.
+
+## ADDED Requirements
 
 ### Requirement: System manages users
 The system SHALL manage users with extended profile and settings capabilities.

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Check, Download, Eye, FileSpreadsheet, Pencil, Plus, Search, Upload, UserCheck, UserX, Users, X } from 'lucide-react'
+import { Eye, Pencil, Plus, UserCheck, UserX, Users, X } from 'lucide-react'
 import type { useStudents } from '@/features/academic/features/students/hooks/useStudents'
 import StudentFormModal from '@/features/academic/features/students/components/StudentFormModal'
 import StudentImportModal from '@/features/academic/features/students/components/StudentImportModal'
@@ -12,8 +12,12 @@ import Input from '@/shared/components/ui/Input'
 import MultiSelect from '@/shared/components/ui/MultiSelect'
 import ActiveFilters from '@/shared/components/ui/ActiveFilters'
 import Badge from '@/shared/components/ui/Badge'
+import Checkbox from '@/shared/components/ui/Checkbox'
 import StatusBadge from '@/shared/components/ui/StatusBadge'
-import Modal from '@/shared/components/ui/Modal'
+import ConfirmDialog from '@/shared/components/ui/ConfirmDialog'
+import ExportActions from '@/shared/components/ui/ExportActions'
+import ListFilters from '@/shared/components/ui/ListFilters'
+import PageHeader from '@/shared/components/ui/PageHeader'
 import PaginatedTable from '@/shared/components/ui/PaginatedTable'
 import Tooltip from '@/shared/components/ui/Tooltip'
 
@@ -110,20 +114,17 @@ export default function StudentsListView(props: StudentsListViewProps) {
     {
       key: 'select',
       header: (
-        <input
-          type="checkbox"
+        <Checkbox
           checked={allSelected}
           onChange={allSelected ? clearSelection : selectAll}
-          className="h-4 w-4 rounded border-stone-300 text-primary-600 focus:ring-primary-500"
           aria-label={allSelected ? t('students.bulk.deselect_all') : t('students.bulk.select_all')}
         />
       ),
       render: (student: StudentListItem) => (
-        <input
-          type="checkbox"
+        <Checkbox
           checked={selectedIds.includes(student.id)}
           onChange={() => toggleSelection(student.id)}
-          className="h-4 w-4 rounded border-stone-300 text-primary-600 focus:ring-primary-500"
+          aria-label={t('students.bulk.select_student', { name: student.full_name })}
         />
       ),
     },
@@ -232,39 +233,34 @@ export default function StudentsListView(props: StudentsListViewProps) {
 
   return (
     <section className="mod-students space-y-6" aria-label={t('students.title')}>
-      <div className="ed-page__encabezado">
-        <div>
-          <h1 className="ed-page__title">{t('students.title')}</h1>
-          <p className="ed-page__subtitle">{t('students.subtitle')}</p>
-        </div>
-
+      <PageHeader title={t('students.title')} subtitle={t('students.subtitle')}>
         {props.canCreate && (
-          <Button
-            variant="primary"
-            onClick={openNew}
-          >
+          <Button variant="primary" onClick={openNew}>
             <Plus className="h-4 w-4" />
             {t('students.new')}
           </Button>
         )}
-      </div>
+      </PageHeader>
 
-      <section className="ed-panel ed-panel--filtros" aria-label={t('students.title')}>
-        <div className="ed-toolbar__filtros">
-          <div className="ed-toolbar__filtros-controls">
-            <div className="ed-toolbar__busqueda">
-              <Search className="ed-toolbar__icono" />
-              <Input
-                type="search"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder={t('students.search_placeholder')}
-                className="pl-9"
-                aria-label={t('students.search_placeholder')}
-              />
-            </div>
-
-            <MultiSelect
+      <ListFilters
+        label={t('students.title')}
+        searchValue={search}
+        onSearchChange={setSearch}
+        searchPlaceholder={t('students.search_placeholder')}
+        actions={
+          canExport || canImport ? (
+            <ExportActions
+              onCsv={canExport ? () => void exportList('csv') : undefined}
+              onXlsx={canExport ? () => void exportList('xlsx') : undefined}
+              onImport={canImport ? openImport : undefined}
+              csvLabel={t('students.download_csv')}
+              xlsxLabel={t('students.download_xlsx')}
+              importLabel={t('students.upload')}
+            />
+          ) : undefined
+        }
+      >
+        <MultiSelect
               options={[
                 { value: '1', label: t('students.status_active') },
                 { value: '0', label: t('students.status_inactive') },
@@ -304,50 +300,7 @@ export default function StudentsListView(props: StudentsListViewProps) {
               ariaLabel={t('students.filter_parallel')}
               className="sm:w-44"
             />
-          </div>
-
-          {(canExport || canImport) && (
-            <div className="ed-toolbar__grupo sm:justify-self-end">
-              <div className="ed-toolbar__acciones">
-                {canExport && (
-                  <>
-                    <Button
-                      variant="secondary"
-                      iconOnly
-                      onClick={() => void exportList('csv')}
-                      title={t('students.download_csv')}
-                      aria-label={t('students.download_csv')}
-                    >
-                      <Download className="h-4 w-4" />
-                    </Button>
-                    <Button
-                      variant="secondary"
-                      iconOnly
-                      onClick={() => void exportList('xlsx')}
-                      title={t('students.download_xlsx')}
-                      aria-label={t('students.download_xlsx')}
-                    >
-                      <FileSpreadsheet className="h-4 w-4" />
-                    </Button>
-                  </>
-                )}
-
-                {canImport && (
-                  <Button
-                    variant="secondary"
-                    iconOnly
-                    onClick={openImport}
-                    title={t('students.upload')}
-                    aria-label={t('students.upload')}
-                  >
-                    <Upload className="h-4 w-4" />
-                  </Button>
-                )}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+          </ListFilters>
 
       <section aria-label={t('students.filters_active')}>
         <ActiveFilters
@@ -378,74 +331,62 @@ export default function StudentsListView(props: StudentsListViewProps) {
           columns={columns}
           toolbar={
             selectedIds.length > 0 ? (
-              <div className="sm:flex sm:justify-between sm:items-center sm:gap-4">
-                <div className="ed-toolbar__grupo mb-2 sm:mb-0">
-                  <span className="text-sm text-stone-600 dark:text-stone-400 self-center">
-                    {t('students.bulk.selected_count', { count: selectedIds.length })}
-                  </span>
-                  {canEdit && (
-                    <>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={openBulkParallel}
-                        title={t('students.bulk.update_parallel')}
-                      >
-                        <Users className="h-4 w-4" />
-                        {t('students.bulk.update_parallel')}
-                      </Button>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => openBulkStatus(true)}
-                        title={t('students.bulk.activate')}
-                      >
-                        <UserCheck className="h-4 w-4 mr-1" />
-                        {t('students.bulk.activate')}
-                      </Button>
-                      <Button
-                        variant="danger"
-                        size="sm"
-                        onClick={() => openBulkStatus(false)}
-                        title={t('students.bulk.deactivate')}
-                      >
-                        <UserX className="h-4 w-4 mr-1" />
-                        {t('students.bulk.deactivate')}
-                      </Button>
-                    </>
-                  )}
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={clearSelection}
-                    title={t('students.bulk.clear_selection')}
-                  >
-                    <X className="h-4 w-4" />
-                    {t('students.bulk.clear_selection')}
-                  </Button>
+              <div className="ed-toolbar__filtros">
+                <div className="ed-toolbar__filtros-controls">
+                  <div className="ed-toolbar__grupo">
+                    <span className="text-sm text-stone-600 dark:text-stone-400 self-center">
+                      {t('students.bulk.selected_count', { count: selectedIds.length })}
+                    </span>
+                    {canEdit && (
+                      <>
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          onClick={openBulkParallel}
+                          title={t('students.bulk.update_parallel')}
+                        >
+                          <Users className="h-4 w-4" />
+                          {t('students.bulk.update_parallel')}
+                        </Button>
+                        <Button
+                          variant="secondary"
+                          size="sm"
+                          onClick={() => openBulkStatus(true)}
+                          title={t('students.bulk.activate')}
+                        >
+                          <UserCheck className="h-4 w-4 mr-1" />
+                          {t('students.bulk.activate')}
+                        </Button>
+                        <Button
+                          variant="danger"
+                          size="sm"
+                          onClick={() => openBulkStatus(false)}
+                          title={t('students.bulk.deactivate')}
+                        >
+                          <UserX className="h-4 w-4 mr-1" />
+                          {t('students.bulk.deactivate')}
+                        </Button>
+                      </>
+                    )}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={clearSelection}
+                      title={t('students.bulk.clear_selection')}
+                    >
+                      <X className="h-4 w-4" />
+                      {t('students.bulk.clear_selection')}
+                    </Button>
+                  </div>
                 </div>
                 {canExport && (
-                  <div className="ed-toolbar__grupo sm:ml-auto">
-                    <div className="ed-toolbar__acciones">
-                      <Button
-                        variant="secondary"
-                        iconOnly
-                        onClick={() => void exportSelected('csv')}
-                        title={t('students.download_selection')}
-                        aria-label={t('students.download_selection')}
-                      >
-                        <Download className="h-4 w-4" />
-                      </Button>
-                      <Button
-                        variant="secondary"
-                        iconOnly
-                        onClick={() => void exportSelected('xlsx')}
-                        title={t('students.download_selection')}
-                        aria-label={t('students.download_selection')}
-                      >
-                        <FileSpreadsheet className="h-4 w-4" />
-                      </Button>
-                    </div>
+                  <div className="ed-toolbar__grupo sm:justify-self-end">
+                    <ExportActions
+                      onCsv={() => void exportSelected('csv')}
+                      onXlsx={() => void exportSelected('xlsx')}
+                      csvLabel={t('students.download_selection')}
+                      xlsxLabel={t('students.download_selection')}
+                    />
                   </div>
                 )}
               </div>
@@ -468,115 +409,70 @@ export default function StudentsListView(props: StudentsListViewProps) {
           onImported={handleImported}
         />
 
-        <Modal
+        <ConfirmDialog
           open={pendingAction !== null}
           onClose={cancelAction}
+          onConfirm={() => void confirmAction()}
           title={t(
             pendingAction?.type === 'deactivate'
               ? 'students.confirm.deactivate_title'
               : 'students.confirm.reactivate_title',
           )}
-          footer={
-            <div className="ed-acciones ed-acciones--simple">
-              <Button variant="secondary" onClick={cancelAction} className="ed-acciones__ancho">
-                <X className="h-4 w-4" />
-                {t('students.confirm.cancel')}
-              </Button>
-              <Button
-                variant={pendingAction?.type === 'deactivate' ? 'danger' : 'primary'}
-                loading={confirming}
-                onClick={() => void confirmAction()}
-                className="ed-acciones__ancho"
-              >
-                <Check className="h-4 w-4" />
-                {confirming ? t('students.confirm.executing') : t('students.confirm.confirm')}
-              </Button>
-            </div>
-          }
-        >
-          <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-            {t(
-              pendingAction?.type === 'deactivate'
-                ? 'students.confirm.deactivate_message'
-                : 'students.confirm.reactivate_message',
-              { name: pendingAction?.student.full_name ?? '' },
-            )}
-          </p>
-        </Modal>
+          message={t(
+            pendingAction?.type === 'deactivate'
+              ? 'students.confirm.deactivate_message'
+              : 'students.confirm.reactivate_message',
+            { name: pendingAction?.student.full_name ?? '' },
+          )}
+          confirmLabel={t('students.confirm.confirm')}
+          cancelLabel={t('students.confirm.cancel')}
+          executingLabel={t('students.confirm.executing')}
+          loading={confirming}
+          tone={pendingAction?.type === 'deactivate' ? 'danger' : 'primary'}
+        />
 
-        {/* Bulk Parallel Update Modal */}
-        <Modal
+        <ConfirmDialog
           open={bulkParallelOpen}
           onClose={closeBulkParallel}
+          onConfirm={() => void confirmBulkParallel()}
           title={t('students.bulk.update_parallel_title')}
-          footer={
-            <div className="ed-acciones ed-acciones--simple">
-              <Button variant="secondary" onClick={closeBulkParallel} className="ed-acciones__ancho">
-                <X className="h-4 w-4" />
-                {t('students.confirm.cancel')}
-              </Button>
-              <Button
-                variant="primary"
-                loading={bulkConfirming}
-                onClick={() => void confirmBulkParallel()}
-                className="ed-acciones__ancho"
-              >
-                <Check className="h-4 w-4" />
-                {bulkConfirming ? t('students.confirm.executing') : t('students.confirm.confirm')}
-              </Button>
-            </div>
-          }
+          message={t('students.bulk.update_parallel_message', { count: selectedIds.length })}
+          confirmLabel={t('students.confirm.confirm')}
+          cancelLabel={t('students.confirm.cancel')}
+          executingLabel={t('students.confirm.executing')}
+          loading={bulkConfirming}
+          tone="primary"
         >
-          <div className="space-y-4">
-            <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-              {t('students.bulk.update_parallel_message', { count: selectedIds.length })}
-            </p>
-            <div>
-              <label className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
-                {t('students.table.parallel')}
-              </label>
-              <Input
-                type="text"
-                value={bulkParallelValue}
-                onChange={(e) => setBulkParallelValue(e.target.value)}
-                placeholder={t('students.bulk.parallel_placeholder')}
-              />
-            </div>
+          <div>
+            <label className="block text-sm font-medium text-stone-700 dark:text-stone-300 mb-1">
+              {t('students.table.parallel')}
+            </label>
+            <Input
+              type="text"
+              value={bulkParallelValue}
+              onChange={(e) => setBulkParallelValue(e.target.value)}
+              placeholder={t('students.bulk.parallel_placeholder')}
+            />
           </div>
-        </Modal>
+        </ConfirmDialog>
 
-        {/* Bulk Status Toggle Modal */}
-        <Modal
+        <ConfirmDialog
           open={bulkStatusOpen}
           onClose={closeBulkStatus}
+          onConfirm={() => void confirmBulkStatus()}
           title={t(bulkStatusValue ? 'students.bulk.activate_title' : 'students.bulk.deactivate_title')}
-          footer={
-            <div className="ed-acciones ed-acciones--simple">
-              <Button variant="secondary" onClick={closeBulkStatus} className="ed-acciones__ancho">
-                <X className="h-4 w-4" />
-                {t('students.confirm.cancel')}
-              </Button>
-              <Button
-                variant={bulkStatusValue ? 'primary' : 'danger'}
-                loading={bulkConfirming}
-                onClick={() => void confirmBulkStatus()}
-                className="ed-acciones__ancho"
-              >
-                <Check className="h-4 w-4" />
-                {bulkConfirming ? t('students.confirm.executing') : t('students.confirm.confirm')}
-              </Button>
-            </div>
-          }
-        >
-          <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-            {t(
-              bulkStatusValue
-                ? 'students.bulk.activate_message'
-                : 'students.bulk.deactivate_message',
-              { count: selectedIds.length },
-            )}
-          </p>
-        </Modal>
+          message={t(
+            bulkStatusValue
+              ? 'students.bulk.activate_message'
+              : 'students.bulk.deactivate_message',
+            { count: selectedIds.length },
+          )}
+          confirmLabel={t('students.confirm.confirm')}
+          cancelLabel={t('students.confirm.cancel')}
+          executingLabel={t('students.confirm.executing')}
+          loading={bulkConfirming}
+          tone={bulkStatusValue ? 'primary' : 'danger'}
+        />
 
         <StudentDetailDrawer
           student={detailStudent}

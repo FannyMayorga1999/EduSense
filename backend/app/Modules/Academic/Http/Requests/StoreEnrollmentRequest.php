@@ -33,6 +33,7 @@ class StoreEnrollmentRequest extends FormRequest
             'term_id' => ['required', 'integer', Rule::exists('aca_academic_terms', 'id')],
             'status' => ['required', Rule::in(['active', 'completed', 'retired'])],
             'enrolled_at' => ['nullable', 'date'],
+            'parallel_id' => ['nullable', 'integer', Rule::exists('aca_parallels', 'id')],
         ];
     }
 }

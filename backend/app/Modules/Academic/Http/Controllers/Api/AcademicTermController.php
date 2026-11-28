@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Modules\Academic\Http\Requests\StoreAcademicTermRequest;
 use App\Modules\Academic\Http\Requests\UpdateAcademicTermRequest;
 use App\Modules\Academic\Models\AcademicTerm;
+use App\Modules\Academic\Models\Period;
+use App\Modules\Academic\Models\SchoolDay;
 use App\Modules\Administration\Services\AuditService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -58,6 +60,30 @@ class AcademicTermController extends Controller
     }
 
     /**
+     * Returns the academic structure of a term: its sub-periods tree
+     * and the school-day calendar summary.
+     */
+    public function structure(AcademicTerm $term): JsonResponse
+    {
+        $periods = Period::query()
+            ->where('term_id', $term->id)
+            ->with('children')
+            ->whereNull('parent_id')
+            ->orderBy('sequence')
+            ->get();
+
+        $calendar = SchoolDay::countsByType(
+            SchoolDay::query()->where('term_id', $term->id)->get(['type']),
+        );
+
+        return $this->success([
+            'term' => $term,
+            'periods' => $periods,
+            'calendar' => $calendar,
+        ]);
+    }
+
+    /**
      * Updates a term.
      */
     public function update(UpdateAcademicTermRequest $request, AcademicTerm $term): JsonResponse
@@ -78,8 +104,11 @@ class AcademicTermController extends Controller
      */
     public function destroy(AcademicTerm $term): JsonResponse
     {
-        if ($term->enrollments()->exists() || $term->grades()->exists()) {
-            return $this->error('Cannot delete a term with enrollments or grades.', 422);
+        if ($term->enrollments()->exists()
+            || $term->grades()->exists()
+            || $term->periods()->exists()
+            || $term->schoolDays()->exists()) {
+            return $this->error('Cannot delete a term with enrollments, grades, periods or school days.', 422);
         }
 
         $term->delete();

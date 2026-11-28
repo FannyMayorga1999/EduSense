@@ -5,6 +5,9 @@ use App\Modules\Academic\Http\Controllers\Api\AttendanceController;
 use App\Modules\Academic\Http\Controllers\Api\CourseController;
 use App\Modules\Academic\Http\Controllers\Api\EnrollmentController;
 use App\Modules\Academic\Http\Controllers\Api\GradeController;
+use App\Modules\Academic\Http\Controllers\Api\ParallelController;
+use App\Modules\Academic\Http\Controllers\Api\PeriodController;
+use App\Modules\Academic\Http\Controllers\Api\SchoolDayController;
 use App\Modules\Academic\Http\Controllers\Api\SubjectController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,8 +27,29 @@ Route::middleware(['auth:sanctum', 'active'])->prefix('academic')->group(functio
     Route::get('terms', [AcademicTermController::class, 'index'])->middleware('permission:view_terms')->name('academic.terms.index');
     Route::post('terms', [AcademicTermController::class, 'store'])->middleware('permission:create_terms')->name('academic.terms.store');
     Route::get('terms/{term}', [AcademicTermController::class, 'show'])->middleware('permission:view_terms')->name('academic.terms.show');
+    Route::get('terms/{term}/structure', [AcademicTermController::class, 'structure'])->middleware('permission:view_terms')->name('academic.terms.structure');
     Route::put('terms/{term}', [AcademicTermController::class, 'update'])->middleware('permission:edit_terms')->name('academic.terms.update');
     Route::delete('terms/{term}', [AcademicTermController::class, 'destroy'])->middleware('permission:delete_terms')->name('academic.terms.destroy');
+
+    Route::get('periods', [PeriodController::class, 'index'])->middleware('permission:view_periods')->name('academic.periods.index');
+    Route::post('periods', [PeriodController::class, 'store'])->middleware('permission:create_periods')->name('academic.periods.store');
+    Route::get('terms/{term}/periods', [PeriodController::class, 'tree'])->middleware('permission:view_periods')->name('academic.periods.tree');
+    Route::get('periods/{period}', [PeriodController::class, 'show'])->middleware('permission:view_periods')->name('academic.periods.show');
+    Route::put('periods/{period}', [PeriodController::class, 'update'])->middleware('permission:edit_periods')->name('academic.periods.update');
+    Route::delete('periods/{period}', [PeriodController::class, 'destroy'])->middleware('permission:delete_periods')->name('academic.periods.destroy');
+
+    Route::get('school-days', [SchoolDayController::class, 'index'])->middleware('permission:view_school_days')->name('academic.school-days.index');
+    Route::post('school-days', [SchoolDayController::class, 'store'])->middleware('permission:manage_school_days')->name('academic.school-days.store');
+    Route::post('school-days/generate', [SchoolDayController::class, 'generate'])->middleware('permission:manage_school_days')->name('academic.school-days.generate');
+    Route::get('terms/{term}/calendar', [SchoolDayController::class, 'calendar'])->middleware('permission:view_school_days')->name('academic.calendar.show');
+    Route::put('school-days/{schoolDay}', [SchoolDayController::class, 'update'])->middleware('permission:manage_school_days')->name('academic.school-days.update');
+    Route::delete('school-days/{schoolDay}', [SchoolDayController::class, 'destroy'])->middleware('permission:manage_school_days')->name('academic.school-days.destroy');
+
+    Route::get('parallels', [ParallelController::class, 'index'])->middleware('permission:view_parallels')->name('academic.parallels.index');
+    Route::post('parallels', [ParallelController::class, 'store'])->middleware('permission:manage_parallels')->name('academic.parallels.store');
+    Route::get('parallels/{parallel}', [ParallelController::class, 'show'])->middleware('permission:view_parallels')->name('academic.parallels.show');
+    Route::put('parallels/{parallel}', [ParallelController::class, 'update'])->middleware('permission:manage_parallels')->name('academic.parallels.update');
+    Route::delete('parallels/{parallel}', [ParallelController::class, 'destroy'])->middleware('permission:manage_parallels')->name('academic.parallels.destroy');
 
     Route::get('subjects', [SubjectController::class, 'index'])->middleware('permission:view_subjects')->name('academic.subjects.index');
     Route::post('subjects', [SubjectController::class, 'store'])->middleware('permission:create_subjects')->name('academic.subjects.store');
@@ -35,6 +59,8 @@ Route::middleware(['auth:sanctum', 'active'])->prefix('academic')->group(functio
 
     Route::get('enrollments', [EnrollmentController::class, 'index'])->middleware('permission:view_enrollments')->name('academic.enrollments.index');
     Route::post('enrollments', [EnrollmentController::class, 'store'])->middleware('permission:manage_enrollments')->name('academic.enrollments.store');
+    Route::post('enrollments/bulk', [EnrollmentController::class, 'bulk'])->middleware('permission:manage_enrollments')->name('academic.enrollments.bulk');
+    Route::get('enrollments/roster', [EnrollmentController::class, 'roster'])->middleware('permission:view_enrollments')->name('academic.enrollments.roster');
     Route::get('enrollments/{enrollment}', [EnrollmentController::class, 'show'])->middleware('permission:view_enrollments')->name('academic.enrollments.show');
     Route::put('enrollments/{enrollment}', [EnrollmentController::class, 'update'])->middleware('permission:manage_enrollments')->name('academic.enrollments.update');
     Route::delete('enrollments/{enrollment}', [EnrollmentController::class, 'destroy'])->middleware('permission:manage_enrollments')->name('academic.enrollments.destroy');

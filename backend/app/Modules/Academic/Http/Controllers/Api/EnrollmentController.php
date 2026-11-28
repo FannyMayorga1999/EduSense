@@ -3,9 +3,12 @@
 namespace App\Modules\Academic\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Academic\Http\Requests\BulkEnrollmentRequest;
 use App\Modules\Academic\Http\Requests\StoreEnrollmentRequest;
 use App\Modules\Academic\Http\Requests\UpdateEnrollmentRequest;
 use App\Modules\Academic\Models\Enrollment;
+use App\Modules\Academic\Models\Parallel;
+use App\Modules\Academic\Services\EnrollmentService;
 use App\Modules\Administration\Services\AuditService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -15,7 +18,10 @@ use Illuminate\Http\Request;
  */
 class EnrollmentController extends Controller
 {
-    public function __construct(private readonly AuditService $audit) {}
+    public function __construct(
+        private readonly AuditService $audit,
+        private readonly EnrollmentService $enrollments,
+    ) {}
 
     /**
      * Paginated list of enrollments for a term.
@@ -41,7 +47,6 @@ class EnrollmentController extends Controller
     public function store(StoreEnrollmentRequest $request): JsonResponse
     {
         $data = $request->validated();
-        $data['enrolled_at'] ??= now()->toDateString();
 
         $exists = Enrollment::query()
             ->where('student_id', $data['student_id'])
@@ -52,7 +57,7 @@ class EnrollmentController extends Controller
             return $this->error('The student is already enrolled in that term.', 422);
         }
 
-        $enrollment = Enrollment::query()->create($data);
+        $enrollment = $this->enrollments->create($data);
 
         $this->audit->record('enrollments.create', 'academic', ['enrollment_id' => $enrollment->id]);
 
@@ -68,15 +73,61 @@ class EnrollmentController extends Controller
     }
 
     /**
+     * Bulk assigns a parallel to several students of a course and term.
+     */
+    public function bulk(BulkEnrollmentRequest $request): JsonResponse
+    {
+        $data = $request->validated();
+
+        $result = $this->enrollments->bulkAssign(
+            (int) $data['course_id'],
+            (int) $data['term_id'],
+            $data['parallel_id'],
+            $data['student_ids'],
+        );
+
+        $this->audit->record('enrollments.bulk', 'academic', $result);
+
+        return $this->success($result, 'Bulk assignment finished.');
+    }
+
+    /**
+     * Roster of the students assigned to a parallel.
+     */
+    public function roster(Request $request): JsonResponse
+    {
+        $parallel = Parallel::query()
+            ->with(['course:id,name', 'term:id,name'])
+            ->findOrFail($request->integer('parallel_id'));
+
+        $enrollments = $parallel->enrollments()
+            ->with('student:id,first_name,last_name,document_number')
+            ->where('status', 'active')
+            ->get()
+            ->sortBy([['student.last_name', 'asc'], ['student.first_name', 'asc']]);
+
+        return $this->success([
+            'parallel' => $parallel,
+            'students' => $enrollments->map(fn (Enrollment $enrollment) => [
+                'id' => $enrollment->student->id,
+                'first_name' => $enrollment->student->first_name,
+                'last_name' => $enrollment->student->last_name,
+                'document_number' => $enrollment->student->document_number,
+            ])->values(),
+            'total' => $enrollments->count(),
+        ]);
+    }
+
+    /**
      * Updates an enrollment (e.g. retire or complete it).
      */
     public function update(UpdateEnrollmentRequest $request, Enrollment $enrollment): JsonResponse
     {
-        $enrollment->update($request->validated());
+        $this->enrollments->update($enrollment, $request->validated());
 
         $this->audit->record('enrollments.update', 'academic', ['enrollment_id' => $enrollment->id]);
 
-        return $this->success($enrollment, 'Enrollment updated.');
+        return $this->success($enrollment->fresh(['student:id,first_name,last_name', 'course:id,name', 'term:id,name']), 'Enrollment updated.');
     }
 
     /**

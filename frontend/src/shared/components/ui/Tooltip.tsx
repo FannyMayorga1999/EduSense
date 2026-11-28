@@ -14,6 +14,7 @@ import type { ReactNode } from 'react'
 interface TooltipProps {
   label: string
   children: ReactNode
+  side?: 'top' | 'right'
 }
 
 interface Coords {
@@ -21,7 +22,7 @@ interface Coords {
   left: number
 }
 
-export default function Tooltip({ label, children }: TooltipProps) {
+export default function Tooltip({ label, children, side = 'top' }: TooltipProps) {
   const wrapRef = useRef<HTMLSpanElement>(null)
   const [coords, setCoords] = useState<Coords | null>(null)
 
@@ -34,7 +35,11 @@ export default function Tooltip({ label, children }: TooltipProps) {
       return
     }
 
-    setCoords({ top: rect.top, left: rect.left })
+    setCoords(
+      side === 'right'
+        ? { top: rect.top + rect.height / 2, left: rect.right }
+        : { top: rect.top, left: rect.left },
+    )
   }
 
   const hide = (): void => {
@@ -53,7 +58,7 @@ export default function Tooltip({ label, children }: TooltipProps) {
       {children}
       {coords !== null && (
         <span
-          className="ed-tooltip__burbuja"
+          className={`ed-tooltip__burbuja${side === 'right' ? ' ed-tooltip__burbuja--derecha' : ''}`}
           role="tooltip"
           style={{ top: coords.top, left: coords.left }}
         >

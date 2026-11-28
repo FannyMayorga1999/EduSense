@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ChevronDown, GraduationCap, X } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { useMenus } from '@/features/system/menus'
+import Tooltip from '@/shared/components/ui/Tooltip'
 import { iconFromKey } from '@/features/system/menus/components/menuIcons'
 import type { IconComponent } from '@/features/system/menus/components/menuIcons'
 import type { MenuNode } from '@/types'
@@ -181,31 +182,39 @@ export default function Sidebar({ open, collapsed, onClose, onToggleCollapse }: 
         {collapsed ? (
           <nav className="ed-sb__nav ed-sb__nav--rail">
             {railToggles.map((toggle) => (
-              <button
+              <Tooltip
                 key={toggle.keys.join('.')}
-                type="button"
-                onClick={() => handleRailToggle(toggle.keys)}
-                title={t(toggle.labelKey, toggle.labelKey)}
-                aria-label={t(toggle.labelKey, toggle.labelKey)}
-                className="ed-sb__link ed-sb__link--inactivo"
+                label={t(toggle.labelKey, toggle.labelKey)}
+                side="right"
               >
-                <toggle.icon className="ed-sb__icono" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => handleRailToggle(toggle.keys)}
+                  aria-label={t(toggle.labelKey, toggle.labelKey)}
+                  className="ed-sb__link ed-sb__link--inactivo"
+                >
+                  <toggle.icon className="ed-sb__icono" />
+                </button>
+              </Tooltip>
             ))}
             {railLinks.map((link) => (
-              <NavLink
+              <Tooltip
                 key={link.path}
-                to={link.path}
-                end={link.path === '/'}
-                onClick={onClose}
-                title={t(link.labelKey, link.labelKey)}
-                aria-label={t(link.labelKey, link.labelKey)}
-                className={({ isActive }) =>
-                  `ed-sb__link ${isActive ? 'ed-sb__link--activo' : 'ed-sb__link--inactivo'}`
-                }
+                label={t(link.labelKey, link.labelKey)}
+                side="right"
               >
-                <link.icon className="ed-sb__icono" />
-              </NavLink>
+                <NavLink
+                  to={link.path}
+                  end={link.path === '/'}
+                  onClick={onClose}
+                  aria-label={t(link.labelKey, link.labelKey)}
+                  className={({ isActive }) =>
+                    `ed-sb__link ${isActive ? 'ed-sb__link--activo' : 'ed-sb__link--inactivo'}`
+                  }
+                >
+                  <link.icon className="ed-sb__icono" />
+                </NavLink>
+              </Tooltip>
             ))}
           </nav>
         ) : (

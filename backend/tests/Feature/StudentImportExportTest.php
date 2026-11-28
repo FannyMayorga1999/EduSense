@@ -148,9 +148,9 @@ class StudentImportExportTest extends TestCase
 
         $sheet = IOFactory::load($path)->getActiveSheet();
 
-        $this->assertSame('document_number', $sheet->getCell('A1')->getValue());
-        $this->assertSame('Ximena', $sheet->getCell('B2')->getValue());
-        $this->assertSame('Yanez', $sheet->getCell('C2')->getValue());
+        $this->assertSame('Número de documento', $sheet->getCell('A3')->getValue());
+        $this->assertSame('Ximena', $sheet->getCell('B4')->getValue());
+        $this->assertSame('Yanez', $sheet->getCell('C4')->getValue());
 
         unlink($path);
     }
@@ -173,7 +173,7 @@ class StudentImportExportTest extends TestCase
 
         $student->enrollments()->create(['course_id' => $course->id, 'term_id' => $term->id, 'status' => 'active']);
 
-        $this->getJson('/api/v1/students?grade=2%c2%b0%20B%c3%a1sica')
+        $this->getJson("/api/v1/students?grade={$course->id}")
             ->assertOk()
             ->assertJsonPath('data.total', 1)
             ->assertJsonPath('data.data.0.first_name', 'Carla');

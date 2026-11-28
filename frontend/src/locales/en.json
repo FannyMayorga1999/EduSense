@@ -7,6 +7,13 @@
       "light_mode": "Light mode",
       "language": "Language"
     },
+    "common": {
+      "close": "Close"
+    },
+    "topbar": {
+      "live": "Live",
+      "new_student": "New student"
+    },
     "pagination": {
       "per_page": "Records per page",
       "range": "{{from}}–{{to}} of {{total}}",
@@ -21,6 +28,9 @@
       "terms": "Academic years",
       "surveys": "Surveys",
       "schedule": "Schedule",
+      "periods": "Academic periods",
+      "enrollments": "Parallels & enrollments",
+      "socioeconomic": "Socioeconomic record",
       "section_general": "General",
       "section_academic": "Academic",
       "section_evaluation": "Evaluation",
@@ -53,13 +63,51 @@
       "total_surveys": "Evaluated Students",
       "active_alerts": "Active Alerts",
       "upcoming_activities": "Sessions Scheduled Today",
+      "kpi": {
+        "average": "Average score",
+        "coverage": "Evaluation coverage",
+        "students_total": "students",
+        "top_area": "Critical area"
+      },
+      "areas": {
+        "attention": "Attention",
+        "reading_writing": "Reading & writing",
+        "math": "Math",
+        "motor": "Motor skills"
+      },
+      "chart": {
+        "title": "Risk by area",
+        "subtitle": "Select an area to filter the table",
+        "empty": "No area alerts",
+        "empty_desc": "Processed evaluations will show the highest-risk areas here.",
+        "action": "View students"
+      },
+      "activity": {
+        "title": "Live activity",
+        "subtitle": "Latest real-time server events",
+        "empty": "No recent activity",
+        "empty_desc": "Alerts and evaluations will appear here automatically.",
+        "open_file": "View file",
+        "open_schedule": "View schedule"
+      },
+      "filters": {
+        "label": "Dashboard filters",
+        "search": "Search student or document",
+        "area": "Filter by area",
+        "all_areas": "All areas",
+        "status": "Filter by status",
+        "all_status": "All statuses",
+        "with_alert": "With alert",
+        "no_alert": "No alert",
+        "clear": "Clear filters"
+      },
       "table": {
         "name": "Name",
         "grade": "Grade / Document",
         "alert": "Detected Alert",
         "progress": "Score",
         "actions": "Actions",
-        "empty": "There are no registered students yet"
+        "empty": "No students match the current filters"
       },
       "view_file": "View File",
       "no_alert": "No alerts",
@@ -67,6 +115,7 @@
       "demo_subject": "Sample student",
       "processing": "Processing...",
       "notifications": "Notifications",
+      "reports": "Reports",
       "new_alert_title": "New alert detected",
       "new_alert_message": "{{name}} shows a high score in {{area}}",
       "eval_alert_title": "Alert threshold exceeded",
@@ -76,6 +125,68 @@
       "ficha_toast": "Student record of {{name}}",
       "loading": "Loading...",
       "load_error": "Could not load the dashboard. Please check that the API server is running."
+    },
+    "reports": {
+      "title": "Report center",
+      "subtitle": "Build psycho-pedagogical reports with templates and filters",
+      "steps": {
+        "label": "Report steps",
+        "template": "Template",
+        "filters": "Filters",
+        "preview": "Preview"
+      },
+      "actions": {
+        "back": "Back",
+        "next": "Next",
+        "export": "Export CSV",
+        "print": "Print"
+      },
+      "templates": {
+        "title": "Choose a template",
+        "subtitle": "The template defines the columns and the report focus.",
+        "general": {
+          "title": "General record",
+          "desc": "Summary of students, grades and evaluation areas."
+        },
+        "risk": {
+          "title": "Risk analysis",
+          "desc": "Prioritize alerts and scores by psycho-pedagogical area."
+        },
+        "interventions": {
+          "title": "Intervention plan",
+          "desc": "Include pending sessions and per-student follow-up."
+        }
+      },
+      "filters": {
+        "title": "Configure filters",
+        "subtitle": "Filters apply to both the preview and the exported file.",
+        "scope": "Scope",
+        "scope_hint": "Select the group of students to include.",
+        "all_students": "All students",
+        "evaluated": "Evaluated only",
+        "alerted": "With alerts only",
+        "search": "Search student",
+        "search_placeholder": "Name or document",
+        "area": "Evaluation area",
+        "status": "Alert status",
+        "include_scores": "Include scores",
+        "include_sessions": "Include pending sessions"
+      },
+      "summary": {
+        "students": "Students",
+        "alerts": "Alerts",
+        "average": "Average score",
+        "template": "Template"
+      },
+      "preview": {
+        "name": "Student",
+        "document": "Document",
+        "area": "Area / Status",
+        "score": "Score",
+        "sessions": "Sessions",
+        "empty": "No data for this report",
+        "empty_desc": "Adjust the filters or go back one step."
+      }
     },
     "notification": {
       "connected": "Connected to the real-time server",
@@ -313,6 +424,7 @@
       "bulk": {
         "select_all": "Select all",
         "deselect_all": "Deselect all",
+        "select_student": "Select {{name}}",
         "selected_count": "{{count}} selected",
         "update_parallel": "Update parallel",
         "update_parallel_title": "Update parallel",
@@ -379,6 +491,355 @@
         "load_error": "Academic years could not be loaded. Check the server.",
         "error_generic": "Something went wrong. Try again.",
         "missing_fields": "Complete the required fields: {{fields}}."
+      }
+    },
+    "calendar": {
+      "title": "School calendar",
+      "subtitle": "School days, holidays and special days of the academic year.",
+      "prev_month": "Previous month",
+      "next_month": "Next month",
+      "legend": "Legend",
+      "type": "Date type",
+      "school_day": "School day",
+      "holiday": "Holiday",
+      "special": "Special day",
+      "select_date": "Select a date from the calendar.",
+      "description": "Description",
+      "period": "Sub-period",
+      "no_period": "No sub-period",
+      "new_day": "Register date",
+      "edit_day": "Edit date",
+      "generate_title": "Generate school days",
+      "generate_help": "Generates dates for a range and weekdays; dates already registered are kept.",
+      "start_date": "Start date",
+      "end_date": "End date",
+      "weekdays": "Weekdays",
+      "save": "Save",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "required": "This field is required.",
+      "end_after_start": "The end date must be equal to or after the start date.",
+      "weekdays_required": "Select at least one weekday.",
+      "period_fixed": "The sub-period was assigned when the date was registered.",
+      "generate": "Generate",
+      "totals": "Year totals",
+      "counts_by_period": "Counts by sub-period",
+      "messages": {
+        "created": "Date registered successfully.",
+        "updated": "Date updated successfully.",
+        "deleted": "Date removed from the calendar.",
+        "generated": "{{created}} dates generated, {{skipped}} already existed.",
+        "load_error": "The calendar could not be loaded. Check the server.",
+        "error_generic": "Something went wrong. Try again."
+      },
+      "confirm": {
+        "delete_title": "Delete date",
+        "delete_message": "Remove {{date}} from the calendar?",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      }
+    },
+    "parallels": {
+      "new": "New parallel",
+      "table": {
+        "course": "Course",
+        "name": "Parallel",
+        "capacity": "Capacity",
+        "enrollments": "Enrollments",
+        "status": "Status",
+        "actions": "Actions",
+        "empty": "No parallels registered for this course and year."
+      },
+      "capacity_unlimited": "Unlimited",
+      "form": {
+        "title_create": "New parallel",
+        "title_edit": "Edit parallel",
+        "name": "Parallel name",
+        "name_hint": "Example: A, B or Parallel 1.",
+        "capacity": "Max capacity",
+        "capacity_hint": "Leave empty for unlimited capacity.",
+        "is_active": "Active parallel",
+        "save": "Save",
+        "saving": "Saving...",
+        "required": "The parallel name is required."
+      },
+      "actions": {
+        "edit": "Edit parallel",
+        "delete": "Delete parallel",
+        "roster": "View roster"
+      },
+      "confirm": {
+        "delete_title": "Delete parallel",
+        "delete_message": "Delete the parallel {{name}}? Enrollments keep their history.",
+        "cancel": "Cancel",
+        "confirm": "Delete",
+        "executing": "Processing..."
+      },
+      "messages": {
+        "created": "Parallel {{name}} created successfully.",
+        "updated": "Parallel {{name}} updated successfully.",
+        "deleted": "Parallel deleted.",
+        "load_error": "Parallels could not be loaded. Check the server.",
+        "error_generic": "Something went wrong. Try again."
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "term": "Academic year",
+      "filters": {
+        "label": "Listing filters"
+      },
+      "validations": {
+        "name_max": "The name cannot exceed 10 characters.",
+        "capacity_range": "Capacity must be a number between 1 and 1000.",
+        "missing_fields": "Check: {{fields}}."
+      }
+    },
+    "enrollments": {
+      "title": "Enrollments",
+      "subtitle": "Assign students to the parallels of each course.",
+      "select_parallel": "Select a parallel to view its roster.",
+      "roster": {
+        "title": "Roster of {{name}}",
+        "total": "{{count}} enrolled students",
+        "empty": "This parallel has no assigned students yet.",
+        "select_all": "Select all",
+        "deselect_all": "Deselect all",
+        "search": "Search student...",
+        "available": "Available students",
+        "no_available": "No more students are available for this parallel."
+      },
+      "bulk": {
+        "assign": "Assign selection",
+        "select_students": "Select at least one student.",
+        "confirm_title": "Bulk assignment",
+        "confirm_message": "{{count}} students will be assigned to parallel {{parallel}}.",
+        "cancel": "Cancel",
+        "confirm": "Assign",
+        "processing": "Processing..."
+      },
+      "results": {
+        "created": "{{count}} new enrollments",
+        "updated": "{{count}} reassignments",
+        "failed": "{{count}} with errors",
+        "errors_title": "Error details"
+      },
+      "messages": {
+        "load_error": "The roster could not be loaded. Check the server.",
+        "error_generic": "Something went wrong. Try again."
+      }
+    },
+    "socioeconomic": {
+      "title": "Socioeconomic form",
+      "subtitle": "Family, economic and health information of the student.",
+      "status": {
+        "draft": "Draft",
+        "submitted": "Submitted"
+      },
+      "actions": {
+        "new": "New form",
+        "fill": "Fill form",
+        "view": "View form",
+        "submit": "Submit form",
+        "download_pdf": "Download PDF",
+        "delete": "Delete form",
+        "back": "Back to listing"
+      },
+      "table": {
+        "student": "Student",
+        "document": "Document",
+        "status": "Status",
+        "submitted_at": "Submitted on",
+        "updated": "Updated",
+        "actions": "Actions",
+        "empty": "No socioeconomic forms registered."
+      },
+      "form": {
+        "title": "Form of {{name}}",
+        "add_entry": "Add entry",
+        "remove_entry": "Remove entry",
+        "entry": "Entry {{index}}",
+        "required": "Required",
+        "save_draft": "Save draft",
+        "saving": "Saving...",
+        "confirm_submit_title": "Submit form",
+        "confirm_submit_message": "Submit the form? Once submitted it cannot be modified.",
+        "cancel": "Cancel",
+        "confirm": "Submit",
+        "validation_error": "Complete the required fields marked.",
+        "required_mark_placeholder": "— Select —",
+        "save_entry": "Save entry",
+        "repeatable_badge": "Repeatable (max {{max}})",
+        "title_create": "Create form",
+        "student_label": "Student",
+        "student_placeholder": "— Select a student —",
+        "create_hint": "A draft will be created that you can complete later.",
+        "submit_missing": "Required fields are missing: {{fields}}.",
+        "loading": "Loading form...",
+        "draft_hint": "Draft in progress.",
+        "submitted_hint": "Submitted form (read only)."
+      },
+      "section": {
+        "family_group": "Family group",
+        "economy_housing": "Housing and economy",
+        "health_background": "Health background"
+      },
+      "field": {
+        "full_name": "Full name",
+        "relationship": "Relationship",
+        "age": "Age",
+        "occupation": "Occupation",
+        "phone": "Phone",
+        "housing_type": "Housing type",
+        "housing_tenure": "Housing tenure",
+        "household_members": "Household members",
+        "monthly_income": "Monthly income",
+        "economic_status": "Economic status",
+        "basic_services": "Basic services",
+        "has_chronic_disease": "Has a chronic disease?",
+        "chronic_disease_details": "Chronic disease details",
+        "allergies": "Allergies",
+        "has_disability": "Has a disability?",
+        "disability_details": "Disability details",
+        "health_insurance": "Health insurance"
+      },
+      "option": {
+        "padre": "Father",
+        "madre": "Mother",
+        "hermano": "Brother",
+        "hermana": "Sister",
+        "abuelo": "Grandfather",
+        "abuela": "Grandmother",
+        "tutor": "Guardian",
+        "otro": "Other",
+        "casa": "House",
+        "departamento": "Apartment",
+        "habitacion": "Room",
+        "pieza": "Shared room",
+        "propia": "Owned",
+        "arrendada": "Rented",
+        "prestada": "Borrowed",
+        "hipotecada": "Mortgaged",
+        "estable": "Stable",
+        "regular": "Fair",
+        "dificil": "Difficult",
+        "critica": "Critical",
+        "agua": "Water",
+        "luz": "Electricity",
+        "alcantarillado": "Sewage",
+        "gas": "Gas",
+        "internet": "Internet",
+        "seguro_publico": "Public insurance",
+        "seguro_privado": "Private insurance",
+        "ninguno": "None",
+        "yes": "Yes",
+        "no": "No"
+      },
+      "messages": {
+        "created": "Form created successfully.",
+        "saved": "Draft saved.",
+        "submitted": "Form submitted successfully.",
+        "deleted": "Form deleted.",
+        "load_error": "The form could not be loaded. Check the server.",
+        "error_generic": "Something went wrong. Try again.",
+        "already_exists": "This student already has a socioeconomic form."
+      },
+      "confirm": {
+        "delete_title": "Delete form",
+        "delete_message": "Delete the form and all its answers?",
+        "cancel": "Cancel",
+        "confirm": "Delete"
+      },
+      "filters": {
+        "label": "Form filters",
+        "all_status": "All statuses",
+        "search_student": "Search student...",
+        "searching": "Searching...",
+        "clear_student": "Remove student filter"
+      },
+      "drawer": {
+        "no_form": "No form on file."
+      }
+    },
+    "subperiods": {
+      "title": "Academic periods",
+      "tab_structure": "Structure",
+      "subtitle": "Structure of the academic year: quimesters or trimesters and their partials.",
+      "term": "Academic year",
+      "legend": "Each sub-period must be contained in its academic year and must not overlap others at the same level.",
+      "toolbar_hint": "Add quimesters or trimesters and their partials, each with its date range.",
+      "new_root": "New period",
+      "no_terms": "No academic years registered.",
+      "table": {
+        "name": "Period",
+        "type": "Type",
+        "dates": "Date range",
+        "weight": "Weight",
+        "status": "Status",
+        "actions": "Actions",
+        "empty": "This academic year has no sub-periods yet."
+      },
+      "type": {
+        "quimester": "Quimester",
+        "trimester": "Trimester",
+        "partial": "Partial"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive"
+      },
+      "actions": {
+        "add_partial": "Add partial",
+        "edit": "Edit period",
+        "delete": "Delete period",
+        "reload": "Reload structure"
+      },
+      "form": {
+        "title_create": "New sub-period",
+        "title_edit": "Edit sub-period",
+        "type": "Period type",
+        "parent": "Parent period",
+        "parent_help": "Partials belong to a quimester or trimester of the same year.",
+        "parent_placeholder": "Select a parent period",
+        "root_hint": "A quimester or trimester is a root of the structure.",
+        "root_none": "No parent (root)",
+        "name": "Name",
+        "sequence": "Sequence",
+        "start_date": "Start date",
+        "end_date": "End date",
+        "weight": "Weight (%)",
+        "weight_hint": "Weight from 0 to 100. Leave empty if not applicable.",
+        "is_active": "Active period",
+        "siblings_hint": "This parent period already has {{count}} partial(s); check the date range.",
+        "required": "This field is required.",
+        "save": "Save",
+        "saving": "Saving..."
+      },
+      "validations": {
+        "invalid_sequence": "Enter an integer greater than or equal to 0.",
+        "invalid_weight": "The weight must be between 0 and 100.",
+        "end_after_start": "The end date must be equal to or after the start date.",
+        "out_of_term": "The dates must be within the selected academic year.",
+        "out_of_parent": "The dates must be within the parent period.",
+        "parent_required": "Select the parent period for the partial.",
+        "overlap": "The period overlaps another period at the same level.",
+        "missing_fields": "Review the fields: {{fields}}."
+      },
+      "confirm": {
+        "delete_title": "Delete period",
+        "delete_message": "Delete the period {{name}}? It cannot be deleted while it has partials.",
+        "cancel": "Cancel",
+        "confirm": "Delete",
+        "executing": "Processing..."
+      },
+      "messages": {
+        "created": "Period {{name}} created successfully.",
+        "updated": "Period {{name}} updated successfully.",
+        "deleted": "Period {{name}} deleted.",
+        "delete_blocked": "A period that still has partials cannot be deleted.",
+        "load_error": "The academic year structure could not be loaded. Check the server.",
+        "error_generic": "Something went wrong. Try again."
       }
     },
     "alerts": {

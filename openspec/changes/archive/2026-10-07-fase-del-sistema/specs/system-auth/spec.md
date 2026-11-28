@@ -1,6 +1,10 @@
 # Spec Delta
 
-## MODIFIED Requirements
+## Purpose
+
+Authenticate users and provide role-based access control integrated with menu navigation, so only authorized users reach protected routes and menu items.
+
+## ADDED Requirements
 
 ### Requirement: System provides authentication context
 The system SHALL provide authentication context with role-based access control integrated with menu navigation.

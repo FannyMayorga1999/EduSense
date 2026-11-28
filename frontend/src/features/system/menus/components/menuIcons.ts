@@ -2,14 +2,17 @@ import type { ComponentType } from 'react'
 import {
   CalendarCheck2,
   CalendarDays,
+  CalendarRange,
   ClipboardList,
   GraduationCap,
+  HeartPulse,
   LayoutDashboard,
   Circle,
   Settings,
   ShieldCheck,
   SlidersHorizontal,
   Users,
+  UsersRound,
 } from 'lucide-react'
 
 /**
@@ -26,11 +29,14 @@ const ICON_CATALOGUE: Record<string, IconComponent> = {
   users: Users,
   calendar_days: CalendarDays,
   calendar_check_2: CalendarCheck2,
+  calendar_range: CalendarRange,
   clipboard_list: ClipboardList,
   settings: Settings,
   shield_check: ShieldCheck,
   sliders_horizontal: SlidersHorizontal,
   graduation_cap: GraduationCap,
+  users_round: UsersRound,
+  heart_pulse: HeartPulse,
 }
 
 export const FALLBACK_ICON: IconComponent = Circle

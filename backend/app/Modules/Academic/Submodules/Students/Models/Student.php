@@ -9,6 +9,7 @@ use App\Modules\Psychopedagogic\Models\EvaluationResponse;
 use App\Modules\Psychopedagogic\Models\InterventionSchedule;
 use App\Modules\Psychopedagogic\Models\ObservationLog;
 use App\Modules\Psychopedagogic\Models\PsychopedagogicRecord;
+use App\Modules\Psychopedagogic\Submodules\Socioeconomic\Models\SocioeconomicForm;
 use App\Modules\System\Models\User;
 use Database\Factories\Modules\Academic\Submodules\Students\Models\StudentFactory;
 use Illuminate\Database\Eloquent\Attributes\Appends;
@@ -18,6 +19,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * Master record of a student (Students module).
@@ -135,6 +137,16 @@ class Student extends Model
     public function curricularPlans(): HasMany
     {
         return $this->hasMany(CurricularAdaptationPlan::class);
+    }
+
+    /**
+     * The socioeconomic form of the student.
+     *
+     * @return HasOne<SocioeconomicForm, $this>
+     */
+    public function socioeconomicForm(): HasOne
+    {
+        return $this->hasOne(SocioeconomicForm::class, 'student_id');
     }
 
     /**

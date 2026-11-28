@@ -1,12 +1,6 @@
 import { forwardRef } from 'react'
 import type { InputHTMLAttributes } from 'react'
-
-/**
- * Base text input of the EduSense UI kit.
- *
- * @author Fanny Mayorga
- * @date   26-09-2026
- */
+import { useFormField } from './formFieldContext'
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {}
 
@@ -14,7 +8,19 @@ const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   { className = '', ...props },
   ref,
 ) {
-  return <input ref={ref} className={`ed-input ${className}`} {...props} />
+  const field = useFormField()
+
+  return (
+    <input
+      ref={ref}
+      id={props.id ?? field.id}
+      required={props.required ?? field.required}
+      aria-invalid={props['aria-invalid'] ?? (field.invalid || undefined)}
+      aria-describedby={props['aria-describedby'] ?? field.describedBy}
+      className={`ed-input ${className}`}
+      {...props}
+    />
+  )
 })
 
 export default Input

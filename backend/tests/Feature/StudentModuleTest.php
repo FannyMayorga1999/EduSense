@@ -342,7 +342,7 @@ class StudentModuleTest extends TestCase
         Enrollment::factory()->create(['student_id' => $second->id, 'course_id' => $segundo->id, 'term_id' => $term->id]);
         Enrollment::factory()->create(['student_id' => $third->id, 'course_id' => $tercero->id, 'term_id' => $term->id]);
 
-        $response = $this->getJson('/api/v1/students?grade[]=Primero de Básica&grade[]=Segundo de Básica')
+        $response = $this->getJson("/api/v1/students?grade[]={$primero->id}&grade[]={$segundo->id}")
             ->assertOk()
             ->assertJsonPath('data.total', 2);
 

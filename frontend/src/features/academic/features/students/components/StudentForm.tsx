@@ -18,6 +18,7 @@ import Input from '@/shared/components/ui/Input'
 import Select from '@/shared/components/ui/Select'
 import Button from '@/shared/components/ui/Button'
 import Badge from '@/shared/components/ui/Badge'
+import Checkbox from '@/shared/components/ui/Checkbox'
 import { useAlert } from '@/shared/components/ui/alertContext'
 
 /**
@@ -652,17 +653,13 @@ export default function StudentForm({
             </Field>
           </div>
 
-          <label className="ed-toggle ed-toggle--entre">
-            <span className="ed-toggle__texto">
-              {t('students.form.is_active')}
-            </span>
-            <input
-              type="checkbox"
-              checked={form.is_active}
-              onChange={(event) => updateField('is_active', event.target.checked)}
-              className="ed-checkbox"
-            />
-          </label>
+          <Checkbox
+            variant="toggle"
+            labelFirst
+            label={t('students.form.is_active')}
+            checked={form.is_active}
+            onChange={(event) => updateField('is_active', event.target.checked)}
+          />
         </div>
       )}
 

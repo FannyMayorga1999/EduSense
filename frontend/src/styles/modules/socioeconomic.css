@@ -1,0 +1,159 @@
+@layer components {
+  /* ============================================================
+   * Socioeconomic module: forms listing filters and the dynamic
+   * form renderer (sections, repeatable entries, field labels).
+   * @author Fanny Mayorga | @date 08-10-2026
+   * ============================================================ */
+
+  /* ---------- LISTING FILTERS ---------- */
+  .ed-buscador {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .ed-buscador__icono {
+    position: absolute;
+    left: var(--space-xs);
+    width: 1rem;
+    height: 1rem;
+    color: var(--text-muted);
+    pointer-events: none;
+  }
+
+  .ed-buscador input.ed-input {
+    padding-left: 2rem;
+    min-width: 14rem;
+  }
+
+  .ed-buscador__sugerencias {
+    position: absolute;
+    top: calc(100% + var(--space-2xs));
+    left: 0;
+    right: 0;
+    z-index: 20;
+    max-height: 14rem;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .ed-buscador__sugerencias button {
+    display: block;
+    width: 100%;
+    padding: var(--space-2xs) var(--space-sm);
+    text-align: left;
+    font-size: 0.875rem;
+    color: var(--text-main);
+    cursor: pointer;
+  }
+
+  .ed-buscador__sugerencias button:hover {
+    background-color: var(--primary-tint-10);
+  }
+
+  /* ---------- DYNAMIC FORM ---------- */
+  .ed-ficha-dinamica {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .ed-seccion-ficha {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    padding: var(--space-md);
+  }
+
+  .ed-seccion-ficha__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-md);
+  }
+
+  .ed-seccion-ficha__titulo {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-main);
+  }
+
+  .ed-seccion-ficha__pie {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: var(--space-md);
+    padding-top: var(--space-sm);
+    border-top: 1px solid var(--border-color);
+  }
+
+  /* ---------- REPEATABLE ENTRIES ---------- */
+  .ed-grupo-repetible {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .ed-entrada-repetible {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background-color: var(--bg-subtle);
+    padding: var(--space-sm);
+  }
+
+  .ed-entrada-repetible__cabecera {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-sm);
+  }
+
+  .ed-entrada-repetible__titulo {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+
+  .ed-entrada-repetible__acciones {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+
+  /* ---------- FIELD LABELS / GROUPED CONTROLS ---------- */
+  .ed-campo-etiqueta {
+    margin-bottom: var(--space-2xs);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-main);
+  }
+
+  .ed-campo-obligatorio {
+    color: var(--danger-text);
+  }
+
+  .ed-campo-error {
+    margin-top: var(--space-2xs);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--danger-text);
+  }
+
+  .ed-check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-md);
+  }
+
+  .ed-check-group:has(.ed-radio) {
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+}

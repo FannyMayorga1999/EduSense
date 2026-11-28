@@ -2,6 +2,9 @@
 @import './styles/modules/shell.css';
 @import './styles/modules/students.css';
 @import './styles/modules/academic.css';
+@import './styles/modules/periods.css';
+@import './styles/modules/enrollments.css';
+@import './styles/modules/socioeconomic.css';
 
 @tailwind base;
 @tailwind components;

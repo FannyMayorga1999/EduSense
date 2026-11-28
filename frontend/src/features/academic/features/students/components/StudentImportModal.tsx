@@ -12,6 +12,7 @@ import Field from '@/shared/components/ui/Field'
 import Select from '@/shared/components/ui/Select'
 import Button from '@/shared/components/ui/Button'
 import Badge from '@/shared/components/ui/Badge'
+import Checkbox from '@/shared/components/ui/Checkbox'
 import { useAlert } from '@/shared/components/ui/alertContext'
 
 /**
@@ -201,11 +202,17 @@ export default function StudentImportModal({ open, onClose, onImported }: Studen
             {t('students.import.hint')}
           </div>
 
-          <Field label={t('students.import.file')}>
-            <label className="ed-dropzone">
+          <Field label={t('students.import.file')} htmlFor="students-import-file">
+            <label className="ed-dropzone" htmlFor="students-import-file">
               <FileUp className="ed-dropzone__icono" />
               <span className="truncate">{file !== null ? file.name : t('students.import.choose')}</span>
-              <input type="file" accept=".csv,.txt,text/csv,text/plain" className="hidden" onChange={handleFileChange} />
+              <input
+                id="students-import-file"
+                type="file"
+                accept=".csv,.txt,text/csv,text/plain"
+                className="hidden"
+                onChange={handleFileChange}
+              />
             </label>
           </Field>
 
@@ -218,15 +225,12 @@ export default function StudentImportModal({ open, onClose, onImported }: Studen
             </Field>
           </div>
 
-          <label className="ed-toggle">
-            <input
-              type="checkbox"
-              checked={enroll}
-              onChange={(event) => setEnroll(event.target.checked)}
-              className="ed-checkbox"
-            />
-            <span className="ed-toggle__texto">{t('students.import.enroll')}</span>
-          </label>
+          <Checkbox
+            variant="toggle"
+            label={t('students.import.enroll')}
+            checked={enroll}
+            onChange={(event) => setEnroll(event.target.checked)}
+          />
 
           {enroll && (
             <div className="ed-malla">

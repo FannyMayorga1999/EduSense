@@ -6,6 +6,7 @@
  * (`Paginator`, `AcademicResource`) stay in `@/types` because other academic
  * features consume them too.
  */
+import type { SocioeconomicFormStatus } from '@/types'
 
 /**
  * Student of the master catalog (GET/POST/PUT /v1/students).
@@ -48,6 +49,12 @@ export interface EnrollmentSummary {
 export interface StudentDetail extends Student {
   enrollments: EnrollmentSummary[]
   tutor?: { id: number; name: string; email: string } | null
+  socioeconomic_form?: {
+    id: number
+    student_id: number
+    status: SocioeconomicFormStatus
+    submitted_at: string | null
+  } | null
 }
 
 /**

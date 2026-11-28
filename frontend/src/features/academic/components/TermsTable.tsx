@@ -7,8 +7,11 @@ import Button from '@/shared/components/ui/Button'
 import Input from '@/shared/components/ui/Input'
 import Field from '@/shared/components/ui/Field'
 import Badge from '@/shared/components/ui/Badge'
+import Checkbox from '@/shared/components/ui/Checkbox'
 import Modal from '@/shared/components/ui/Modal'
 import PaginatedTable from '@/shared/components/ui/PaginatedTable'
+import ConfirmDialog from '@/shared/components/ui/ConfirmDialog'
+import PageHeader from '@/shared/components/ui/PageHeader'
 
 /**
  * Academic terms administration view (school years): paginated listing,
@@ -136,10 +139,7 @@ export default function TermsTable(props: TermsTableProps) {
 
   return (
     <section className="mod-academic space-y-6" aria-label={t('periods.title')}>
-      <div>
-        <h1 className="ed-page__title">{t('periods.title')}</h1>
-        <p className="ed-page__subtitle">{t('periods.subtitle')}</p>
-      </div>
+      <PageHeader title={t('periods.title')} subtitle={t('periods.subtitle')} />
 
       <PaginatedTable
         data={data}
@@ -222,45 +222,28 @@ export default function TermsTable(props: TermsTableProps) {
             </Field>
           </div>
 
-          <label className="ed-toggle ed-toggle--entre">
-            <span className="ed-toggle__texto">{t('periods.form.is_current')}</span>
-            <input
-              type="checkbox"
-              checked={form.is_current}
-              onChange={(event) => updateField('is_current', event.target.checked)}
-              className="ed-checkbox"
-            />
-          </label>
+          <Checkbox
+            variant="toggle"
+            labelFirst
+            label={t('periods.form.is_current')}
+            checked={form.is_current}
+            onChange={(event) => updateField('is_current', event.target.checked)}
+          />
 
           <p className="ed-pista">{t('periods.form.is_current_help')}</p>
         </Modal>
 
-        <Modal
+        <ConfirmDialog
           open={deleting !== null}
           onClose={cancelDelete}
+          onConfirm={() => void confirmDelete()}
           title={t('periods.confirm.delete_title')}
-          footer={
-            <div className="ed-acciones ed-acciones--simple">
-              <Button variant="secondary" onClick={cancelDelete} className="ed-acciones__ancho">
-                <X className="h-4 w-4" />
-                {t('periods.confirm.cancel')}
-              </Button>
-              <Button
-                variant="danger"
-                loading={confirmingDelete}
-                onClick={() => void confirmDelete()}
-                className="ed-acciones__ancho"
-              >
-                <Trash2 className="h-4 w-4" />
-                {confirmingDelete ? t('periods.confirm.executing') : t('periods.confirm.confirm')}
-              </Button>
-            </div>
-          }
-        >
-          <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-300">
-            {t('periods.confirm.delete_message', { name: deleting?.name ?? '' })}
-          </p>
-        </Modal>
+          message={t('periods.confirm.delete_message', { name: deleting?.name ?? '' })}
+          confirmLabel={t('periods.confirm.confirm')}
+          cancelLabel={t('periods.confirm.cancel')}
+          executingLabel={t('periods.confirm.executing')}
+          loading={confirmingDelete}
+        />
       </div>
     </section>
   )

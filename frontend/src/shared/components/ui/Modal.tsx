@@ -1,16 +1,8 @@
-import { useEffect } from 'react'
+import { useEffect, useId, useRef } from 'react'
 import type { FormEvent, ReactNode } from 'react'
+import { useTranslation } from 'react-i18next'
 import { X } from 'lucide-react'
 import { lockScroll, unlockScroll } from '@/shared/utils/scrollLock'
-
-/**
- * Base modal of the EduSense UI kit: overlay, close on backdrop/Escape and a
- * panel with a header, body and optional footer. When `as="form"` the whole
- * panel becomes a form so submit buttons in the footer work as expected.
- *
- * @author Fanny Mayorga
- * @date   26-09-2026
- */
 
 interface ModalProps {
   open: boolean
@@ -24,6 +16,9 @@ interface ModalProps {
   onSubmit?: (event: FormEvent) => void
 }
 
+const FOCUSABLE =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
 export default function Modal({
   open,
   onClose,
@@ -35,23 +30,66 @@ export default function Modal({
   as = 'div',
   onSubmit,
 }: ModalProps) {
+  const { t } = useTranslation()
+  const overlayRef = useRef<HTMLDivElement>(null)
+  const rawId = useId().replace(/:/g, '')
+  const titleId = `${rawId}-title`
+  const subtitleId = `${rawId}-subtitle`
+  const closeLabel = t('common.close')
+
   useEffect(() => {
     if (!open) {
       return
     }
 
-    const handleEscape = (event: KeyboardEvent): void => {
+    const previouslyFocused = document.activeElement as HTMLElement | null
+
+    const handleKeyDown = (event: KeyboardEvent): void => {
       if (event.key === 'Escape') {
         onClose()
+        return
+      }
+
+      if (event.key !== 'Tab') {
+        return
+      }
+
+      const focusables = Array.from(
+        overlayRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [],
+      ).filter((element) => element.getAttribute('aria-hidden') !== 'true')
+
+      if (focusables.length === 0) {
+        event.preventDefault()
+        overlayRef.current?.focus()
+        return
+      }
+
+      const first = focusables[0]
+      const last = focusables[focusables.length - 1]
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
       }
     }
 
-    window.addEventListener('keydown', handleEscape)
+    window.addEventListener('keydown', handleKeyDown)
     lockScroll()
 
+    const frame = window.requestAnimationFrame(() => {
+      const focusables = overlayRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE)
+      const target = focusables !== undefined && focusables.length > 0 ? focusables[0] : overlayRef.current
+      target?.focus()
+    })
+
     return () => {
-      window.removeEventListener('keydown', handleEscape)
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener('keydown', handleKeyDown)
       unlockScroll()
+      previouslyFocused?.focus()
     }
   }, [open, onClose])
 
@@ -63,10 +101,13 @@ export default function Modal({
 
   return (
     <div
+      ref={overlayRef}
+      tabIndex={-1}
       className={`ed-modal__overlay${size === 'fullscreen' ? ' ed-modal__overlay--fullscreen' : ''}`}
       role="dialog"
       aria-modal="true"
-      aria-label={title}
+      aria-labelledby={titleId}
+      aria-describedby={subtitle !== undefined ? subtitleId : undefined}
     >
       <div className="ed-modal__fondo" onClick={onClose} aria-hidden="true" />
 
@@ -76,16 +117,20 @@ export default function Modal({
       >
         <div className="ed-modal__header">
           <div className="ed-modal__head">
-            <h2 className="ed-modal__title">{title}</h2>
+            <h2 id={titleId} className="ed-modal__title">
+              {title}
+            </h2>
             {subtitle !== undefined && (
-              <p className="ed-modal__subtitle">{subtitle}</p>
+              <p id={subtitleId} className="ed-modal__subtitle">
+                {subtitle}
+              </p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
-            title="Close"
-            aria-label="Close"
+            title={closeLabel}
+            aria-label={closeLabel}
             className="ed-modal__close"
           >
             <X className="h-4 w-4" />

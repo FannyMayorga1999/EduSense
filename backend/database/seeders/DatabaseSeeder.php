@@ -31,6 +31,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(RolePermissionSeeder::class);
         $this->call(MenuSeeder::class);
+        $this->call(SocioeconomicFormSeeder::class);
 
         $this->createActivities();
         $this->createSurveysWithQuestions();
@@ -48,6 +49,8 @@ class DatabaseSeeder extends Seeder
         $this->evaluate($service, $evaluator, $students[5], 'calculo', [2, 2, 2, 1, 2], false);
 
         $this->fillAcademicData($students);
+
+        $this->call(BackfillParallelsSeeder::class);
     }
 
     /**

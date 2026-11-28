@@ -7,6 +7,13 @@
       "light_mode": "Modo claro",
       "language": "Idioma"
     },
+    "common": {
+      "close": "Cerrar"
+    },
+    "topbar": {
+      "live": "En vivo",
+      "new_student": "Nuevo estudiante"
+    },
     "pagination": {
       "per_page": "Registros por página",
       "range": "{{from}}–{{to}} de {{total}}",
@@ -21,6 +28,9 @@
       "terms": "Años lectivos",
       "surveys": "Encuestas",
       "schedule": "Cronograma",
+      "periods": "Períodos académicos",
+      "enrollments": "Paralelos y matrículas",
+      "socioeconomic": "Ficha socioeconómica",
       "section_general": "General",
       "section_academic": "Académico",
       "section_evaluation": "Evaluación",
@@ -53,13 +63,51 @@
       "total_surveys": "Estudiantes Evaluados",
       "active_alerts": "Alertas Detectadas",
       "upcoming_activities": "Sesiones Programadas Hoy",
+      "kpi": {
+        "average": "Puntaje promedio",
+        "coverage": "Cobertura de evaluación",
+        "students_total": "estudiantes",
+        "top_area": "Área crítica"
+      },
+      "areas": {
+        "attention": "Atención",
+        "reading_writing": "Lectura y escritura",
+        "math": "Matemáticas",
+        "motor": "Motricidad"
+      },
+      "chart": {
+        "title": "Riesgo por área",
+        "subtitle": "Selecciona un área para filtrar la tabla",
+        "empty": "Sin alertas por área",
+        "empty_desc": "Cuando se procesen evaluaciones verás aquí las áreas con mayor riesgo.",
+        "action": "Ver estudiantes"
+      },
+      "activity": {
+        "title": "Actividad en vivo",
+        "subtitle": "Últimos eventos del servidor en tiempo real",
+        "empty": "Sin actividad reciente",
+        "empty_desc": "Las alertas y evaluaciones aparecerán aquí automáticamente.",
+        "open_file": "Ver ficha",
+        "open_schedule": "Ver cronograma"
+      },
+      "filters": {
+        "label": "Filtros del panel",
+        "search": "Buscar estudiante o documento",
+        "area": "Filtrar por área",
+        "all_areas": "Todas las áreas",
+        "status": "Filtrar por estado",
+        "all_status": "Todos los estados",
+        "with_alert": "Con alerta",
+        "no_alert": "Sin alerta",
+        "clear": "Limpiar filtros"
+      },
       "table": {
         "name": "Nombre",
         "grade": "Grado / Documento",
         "alert": "Alerta Detectada",
         "progress": "Puntaje",
         "actions": "Acciones",
-        "empty": "Aún no hay estudiantes registrados"
+        "empty": "No hay estudiantes que coincidan con los filtros"
       },
       "view_file": "Ver Ficha",
       "no_alert": "Sin alertas",
@@ -67,6 +115,7 @@
       "demo_subject": "Estudiante de ejemplo",
       "processing": "Procesando...",
       "notifications": "Notificaciones",
+      "reports": "Reportes",
       "new_alert_title": "Nueva alerta detectada",
       "new_alert_message": "{{name}} presenta un puntaje alto en {{area}}",
       "eval_alert_title": "Alerta superada",
@@ -76,6 +125,68 @@
       "ficha_toast": "Ficha del estudiante {{name}}",
       "loading": "Cargando...",
       "load_error": "No se pudo cargar el panel. Verifica que el servidor API esté activo."
+    },
+    "reports": {
+      "title": "Centro de reportes",
+      "subtitle": "Genera informes psicopedagógicos con plantillas y filtros",
+      "steps": {
+        "label": "Pasos del reporte",
+        "template": "Plantilla",
+        "filters": "Filtros",
+        "preview": "Vista previa"
+      },
+      "actions": {
+        "back": "Atrás",
+        "next": "Siguiente",
+        "export": "Exportar CSV",
+        "print": "Imprimir"
+      },
+      "templates": {
+        "title": "Elige una plantilla",
+        "subtitle": "La plantilla define las columnas y el enfoque del informe.",
+        "general": {
+          "title": "Ficha general",
+          "desc": "Resumen de estudiantes, grados y áreas de evaluación."
+        },
+        "risk": {
+          "title": "Análisis de riesgo",
+          "desc": "Prioriza alertas y puntajes por área psicopedagógica."
+        },
+        "interventions": {
+          "title": "Plan de intervenciones",
+          "desc": "Incluye sesiones pendientes y seguimiento por estudiante."
+        }
+      },
+      "filters": {
+        "title": "Configura los filtros",
+        "subtitle": "Los filtros se aplican a la vista previa y al archivo exportado.",
+        "scope": "Alcance",
+        "scope_hint": "Selecciona el conjunto de estudiantes a incluir.",
+        "all_students": "Todos los estudiantes",
+        "evaluated": "Solo evaluados",
+        "alerted": "Solo con alerta",
+        "search": "Buscar estudiante",
+        "search_placeholder": "Nombre o documento",
+        "area": "Área de evaluación",
+        "status": "Estado de alerta",
+        "include_scores": "Incluir puntajes",
+        "include_sessions": "Incluir sesiones pendientes"
+      },
+      "summary": {
+        "students": "Estudiantes",
+        "alerts": "Alertas",
+        "average": "Puntaje promedio",
+        "template": "Plantilla"
+      },
+      "preview": {
+        "name": "Estudiante",
+        "document": "Documento",
+        "area": "Área / Estado",
+        "score": "Puntaje",
+        "sessions": "Sesiones",
+        "empty": "No hay datos para este reporte",
+        "empty_desc": "Ajusta los filtros o vuelve al paso anterior."
+      }
     },
     "notification": {
       "connected": "Conectado al servidor en tiempo real",
@@ -313,6 +424,7 @@
       "bulk": {
         "select_all": "Seleccionar todos",
         "deselect_all": "Deseleccionar todos",
+        "select_student": "Seleccionar a {{name}}",
         "selected_count": "{{count}} seleccionados",
         "update_parallel": "Actualizar paralelo",
         "update_parallel_title": "Actualizar paralelo",
@@ -379,6 +491,355 @@
         "load_error": "No se pudieron cargar los años lectivos. Verifica el servidor.",
         "error_generic": "Ocurrió un error. Intenta de nuevo.",
         "missing_fields": "Completa los campos obligatorios: {{fields}}."
+      }
+    },
+    "calendar": {
+      "title": "Calendario escolar",
+      "subtitle": "Días lectivos, feriados y días especiales del año académico.",
+      "prev_month": "Mes anterior",
+      "next_month": "Mes siguiente",
+      "legend": "Leyenda",
+      "type": "Tipo de fecha",
+      "school_day": "Día lectivo",
+      "holiday": "Feriado",
+      "special": "Día especial",
+      "select_date": "Selecciona una fecha del calendario.",
+      "description": "Descripción",
+      "period": "Sub-periodo",
+      "no_period": "Sin sub-periodo",
+      "new_day": "Registrar fecha",
+      "edit_day": "Editar fecha",
+      "generate_title": "Generar días lectivos",
+      "generate_help": "Genera fechas por rango y días de la semana; las fechas ya registradas se conservan.",
+      "start_date": "Fecha inicial",
+      "end_date": "Fecha final",
+      "weekdays": "Días de la semana",
+      "save": "Guardar",
+      "saving": "Guardando...",
+      "cancel": "Cancelar",
+      "required": "Este campo es obligatorio.",
+      "end_after_start": "La fecha de fin debe ser igual o posterior al inicio.",
+      "weekdays_required": "Selecciona al menos un día de la semana.",
+      "period_fixed": "El sub-periodo se asignó al registrar la fecha.",
+      "generate": "Generar",
+      "totals": "Totales del año",
+      "counts_by_period": "Conteo por sub-periodo",
+      "messages": {
+        "created": "Fecha registrada correctamente.",
+        "updated": "Fecha actualizada correctamente.",
+        "deleted": "Fecha eliminada del calendario.",
+        "generated": "{{created}} fechas generadas, {{skipped}} ya existían.",
+        "load_error": "No se pudo cargar el calendario. Verifica el servidor.",
+        "error_generic": "Ocurrió un error. Intenta de nuevo."
+      },
+      "confirm": {
+        "delete_title": "Eliminar fecha",
+        "delete_message": "¿Eliminar {{date}} del calendario?",
+        "cancel": "Cancelar",
+        "confirm": "Eliminar"
+      }
+    },
+    "parallels": {
+      "new": "Nuevo paralelo",
+      "table": {
+        "course": "Curso",
+        "name": "Paralelo",
+        "capacity": "Cupo",
+        "enrollments": "Matriculados",
+        "status": "Estado",
+        "actions": "Acciones",
+        "empty": "No hay paralelos registrados para este curso y año."
+      },
+      "capacity_unlimited": "Sin límite",
+      "form": {
+        "title_create": "Nuevo paralelo",
+        "title_edit": "Editar paralelo",
+        "name": "Nombre del paralelo",
+        "name_hint": "Ejemplo: A, B o Paralelo 1.",
+        "capacity": "Cupo máximo",
+        "capacity_hint": "Déjalo vacío para cupo ilimitado.",
+        "is_active": "Paralelo activo",
+        "save": "Guardar",
+        "saving": "Guardando...",
+        "required": "El nombre del paralelo es obligatorio."
+      },
+      "actions": {
+        "edit": "Editar paralelo",
+        "delete": "Eliminar paralelo",
+        "roster": "Ver roster"
+      },
+      "confirm": {
+        "delete_title": "Eliminar paralelo",
+        "delete_message": "¿Eliminar el paralelo {{name}}? Las matrículas conservan su histórico.",
+        "cancel": "Cancelar",
+        "confirm": "Eliminar",
+        "executing": "Procesando..."
+      },
+      "messages": {
+        "created": "Paralelo {{name}} creado correctamente.",
+        "updated": "Paralelo {{name}} actualizado correctamente.",
+        "deleted": "Paralelo eliminado.",
+        "load_error": "No se pudieron cargar los paralelos. Verifica el servidor.",
+        "error_generic": "Ocurrió un error. Intenta de nuevo."
+      },
+      "status": {
+        "active": "Activo",
+        "inactive": "Inactivo"
+      },
+      "term": "Año lectivo",
+      "filters": {
+        "label": "Filtros de listado"
+      },
+      "validations": {
+        "name_max": "El nombre no puede superar los 10 caracteres.",
+        "capacity_range": "El cupo debe ser un número entre 1 y 1000.",
+        "missing_fields": "Revisa: {{fields}}."
+      }
+    },
+    "enrollments": {
+      "title": "Matrículas",
+      "subtitle": "Asigna estudiantes a los paralelos de cada curso.",
+      "select_parallel": "Selecciona un paralelo para ver su roster.",
+      "roster": {
+        "title": "Roster de {{name}}",
+        "total": "{{count}} estudiantes matriculados",
+        "empty": "Este paralelo aún no tiene estudiantes asignados.",
+        "select_all": "Seleccionar todos",
+        "deselect_all": "Deseleccionar todos",
+        "search": "Buscar estudiante...",
+        "available": "Estudiantes disponibles",
+        "no_available": "No hay más estudiantes disponibles para este paralelo."
+      },
+      "bulk": {
+        "assign": "Asignar selección",
+        "select_students": "Selecciona al menos un estudiante.",
+        "confirm_title": "Asignación masiva",
+        "confirm_message": "Se asignarán {{count}} estudiantes al paralelo {{parallel}}.",
+        "cancel": "Cancelar",
+        "confirm": "Asignar",
+        "processing": "Procesando..."
+      },
+      "results": {
+        "created": "{{count}} matrículas nuevas",
+        "updated": "{{count}} reasignaciones",
+        "failed": "{{count}} con error",
+        "errors_title": "Detalle de errores"
+      },
+      "messages": {
+        "load_error": "No se pudo cargar el roster. Verifica el servidor.",
+        "error_generic": "Ocurrió un error. Intenta de nuevo."
+      }
+    },
+    "socioeconomic": {
+      "title": "Ficha socioeconómica",
+      "subtitle": "Información familiar, económica y de salud del estudiante.",
+      "status": {
+        "draft": "Borrador",
+        "submitted": "Enviada"
+      },
+      "actions": {
+        "new": "Nueva ficha",
+        "fill": "Completar ficha",
+        "view": "Ver ficha",
+        "submit": "Enviar ficha",
+        "download_pdf": "Descargar PDF",
+        "delete": "Eliminar ficha",
+        "back": "Volver al listado"
+      },
+      "table": {
+        "student": "Estudiante",
+        "document": "Documento",
+        "status": "Estado",
+        "submitted_at": "Enviada el",
+        "updated": "Actualizada",
+        "actions": "Acciones",
+        "empty": "No hay fichas socioeconómicas registradas."
+      },
+      "form": {
+        "title": "Ficha de {{name}}",
+        "add_entry": "Agregar entrada",
+        "remove_entry": "Quitar entrada",
+        "entry": "Entrada {{index}}",
+        "required": "Obligatorio",
+        "save_draft": "Guardar borrador",
+        "saving": "Guardando...",
+        "confirm_submit_title": "Enviar ficha",
+        "confirm_submit_message": "¿Enviar la ficha? Después de enviarla no podrá modificarla.",
+        "cancel": "Cancelar",
+        "confirm": "Enviar",
+        "validation_error": "Completa los campos obligatorios marcados.",
+        "required_mark_placeholder": "— Selecciona —",
+        "save_entry": "Guardar entrada",
+        "repeatable_badge": "Repetible (máx. {{max}})",
+        "title_create": "Crear ficha",
+        "student_label": "Estudiante",
+        "student_placeholder": "— Selecciona un estudiante —",
+        "create_hint": "Se creará un borrador que podrás completar después.",
+        "submit_missing": "Faltan campos obligatorios: {{fields}}.",
+        "loading": "Cargando ficha...",
+        "draft_hint": "Borrador en edición.",
+        "submitted_hint": "Ficha enviada (solo lectura)."
+      },
+      "section": {
+        "family_group": "Grupo familiar",
+        "economy_housing": "Vivienda y economía",
+        "health_background": "Antecedentes de salud"
+      },
+      "field": {
+        "full_name": "Nombre completo",
+        "relationship": "Parentesco",
+        "age": "Edad",
+        "occupation": "Ocupación",
+        "phone": "Teléfono",
+        "housing_type": "Tipo de vivienda",
+        "housing_tenure": "Tenencia de la vivienda",
+        "household_members": "Miembros del hogar",
+        "monthly_income": "Ingreso mensual",
+        "economic_status": "Situación económica",
+        "basic_services": "Servicios básicos",
+        "has_chronic_disease": "¿Presenta enfermedad crónica?",
+        "chronic_disease_details": "Detalle de enfermedad crónica",
+        "allergies": "Alergias",
+        "has_disability": "¿Presenta discapacidad?",
+        "disability_details": "Detalle de discapacidad",
+        "health_insurance": "Seguro de salud"
+      },
+      "option": {
+        "padre": "Padre",
+        "madre": "Madre",
+        "hermano": "Hermano",
+        "hermana": "Hermana",
+        "abuelo": "Abuelo",
+        "abuela": "Abuela",
+        "tutor": "Tutor",
+        "otro": "Otro",
+        "casa": "Casa",
+        "departamento": "Departamento",
+        "habitacion": "Habitación",
+        "pieza": "Pieza",
+        "propia": "Propia",
+        "arrendada": "Arrendada",
+        "prestada": "Prestada",
+        "hipotecada": "Hipotecada",
+        "estable": "Estable",
+        "regular": "Regular",
+        "dificil": "Difícil",
+        "critica": "Crítica",
+        "agua": "Agua",
+        "luz": "Luz",
+        "alcantarillado": "Alcantarillado",
+        "gas": "Gas",
+        "internet": "Internet",
+        "seguro_publico": "Seguro público",
+        "seguro_privado": "Seguro privado",
+        "ninguno": "Ninguno",
+        "yes": "Sí",
+        "no": "No"
+      },
+      "messages": {
+        "created": "Ficha creada correctamente.",
+        "saved": "Borrador guardado.",
+        "submitted": "Ficha enviada correctamente.",
+        "deleted": "Ficha eliminada.",
+        "load_error": "No se pudo cargar la ficha. Verifica el servidor.",
+        "error_generic": "Ocurrió un error. Intenta de nuevo.",
+        "already_exists": "Este estudiante ya tiene una ficha socioeconómica."
+      },
+      "confirm": {
+        "delete_title": "Eliminar ficha",
+        "delete_message": "¿Eliminar la ficha y todas sus respuestas?",
+        "cancel": "Cancelar",
+        "confirm": "Eliminar"
+      },
+      "filters": {
+        "label": "Filtros de fichas",
+        "all_status": "Todos los estados",
+        "search_student": "Buscar estudiante...",
+        "searching": "Buscando...",
+        "clear_student": "Quitar filtro de estudiante"
+      },
+      "drawer": {
+        "no_form": "Sin ficha registrada."
+      }
+    },
+    "subperiods": {
+      "title": "Períodos académicos",
+      "tab_structure": "Estructura",
+      "subtitle": "Estructura del año lectivo: quimestres o trimestres y sus parciales.",
+      "term": "Año lectivo",
+      "legend": "Cada sub-periodo debe estar contenido en su año lectivo y no solaparse con otros del mismo nivel.",
+      "toolbar_hint": "Agrega quimestres o trimestres y sus parciales; cada uno con su rango de fechas.",
+      "new_root": "Nuevo período",
+      "no_terms": "No hay años lectivos registrados.",
+      "table": {
+        "name": "Período",
+        "type": "Tipo",
+        "dates": "Rango de fechas",
+        "weight": "Peso",
+        "status": "Estado",
+        "actions": "Acciones",
+        "empty": "Este año lectivo aún no tiene sub-periodos."
+      },
+      "type": {
+        "quimester": "Quimestre",
+        "trimester": "Trimestre",
+        "partial": "Parcial"
+      },
+      "status": {
+        "active": "Activo",
+        "inactive": "Inactivo"
+      },
+      "actions": {
+        "add_partial": "Agregar parcial",
+        "edit": "Editar período",
+        "delete": "Eliminar período",
+        "reload": "Recargar estructura"
+      },
+      "form": {
+        "title_create": "Nuevo sub-período",
+        "title_edit": "Editar sub-período",
+        "type": "Tipo de período",
+        "parent": "Período padre",
+        "parent_help": "Los parciales pertenecen a un quimestre o trimestre del mismo año.",
+        "parent_placeholder": "Selecciona un período padre",
+        "root_hint": "Un quimestre o trimestre es una raíz de la estructura.",
+        "root_none": "Sin padre (raíz)",
+        "name": "Nombre",
+        "sequence": "Secuencia",
+        "start_date": "Fecha de inicio",
+        "end_date": "Fecha de fin",
+        "weight": "Peso (%)",
+        "weight_hint": "Ponderación de 0 a 100. Déjalo vacío si no aplica.",
+        "is_active": "Período activo",
+        "siblings_hint": "Este período padre ya tiene {{count}} parcial(es); revisa el rango de fechas.",
+        "required": "Este campo es obligatorio.",
+        "save": "Guardar",
+        "saving": "Guardando..."
+      },
+      "validations": {
+        "invalid_sequence": "Ingresa un número entero igual o mayor a 0.",
+        "invalid_weight": "El peso debe estar entre 0 y 100.",
+        "end_after_start": "La fecha de fin debe ser igual o posterior al inicio.",
+        "out_of_term": "Las fechas deben estar dentro del año lectivo seleccionado.",
+        "out_of_parent": "Las fechas deben estar dentro del período padre.",
+        "parent_required": "Selecciona el período padre para el parcial.",
+        "overlap": "El período se solapa con otro del mismo nivel.",
+        "missing_fields": "Revisa los campos: {{fields}}."
+      },
+      "confirm": {
+        "delete_title": "Eliminar período",
+        "delete_message": "¿Eliminar el período {{name}}? Si tiene parciales no podrá eliminarse.",
+        "cancel": "Cancelar",
+        "confirm": "Eliminar",
+        "executing": "Procesando..."
+      },
+      "messages": {
+        "created": "Período {{name}} creado correctamente.",
+        "updated": "Período {{name}} actualizado correctamente.",
+        "deleted": "Período {{name}} eliminado.",
+        "delete_blocked": "No se puede eliminar un período que aún tiene parciales.",
+        "load_error": "No se pudo cargar la estructura del año lectivo. Verifica el servidor.",
+        "error_generic": "Ocurrió un error. Intenta de nuevo."
       }
     },
     "alerts": {

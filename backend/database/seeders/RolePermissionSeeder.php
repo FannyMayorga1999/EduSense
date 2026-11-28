@@ -30,7 +30,11 @@ class RolePermissionSeeder extends Seeder
         'courses' => ['view_courses', 'create_courses', 'edit_courses', 'delete_courses'],
         'subjects' => ['view_subjects', 'create_subjects', 'edit_subjects', 'delete_subjects'],
         'academic_terms' => ['view_terms', 'create_terms', 'edit_terms', 'delete_terms'],
+        'academic_periods' => ['view_periods', 'create_periods', 'edit_periods', 'delete_periods'],
+        'school_days' => ['view_school_days', 'manage_school_days'],
+        'parallels' => ['view_parallels', 'manage_parallels'],
         'enrollments' => ['view_enrollments', 'manage_enrollments'],
+        'socioeconomic' => ['view_socioeconomic', 'edit_socioeconomic', 'export_socioeconomic'],
         'attendance' => ['view_attendance', 'record_attendance'],
         'grades' => ['view_grades', 'create_grades', 'edit_grades', 'upload_grades'],
         'reports' => ['view_reports', 'export_reports'],
@@ -55,6 +59,7 @@ class RolePermissionSeeder extends Seeder
             'name' => 'Teacher (Docente)',
             'permissions' => [
                 'view_dashboard', 'view_students', 'view_courses', 'view_subjects', 'view_terms',
+                'view_periods', 'view_school_days', 'view_parallels',
                 'view_enrollments', 'view_attendance', 'record_attendance', 'view_grades',
                 'create_grades', 'edit_grades', 'view_reports',
             ],
@@ -69,6 +74,8 @@ class RolePermissionSeeder extends Seeder
                 'delete_schedules', 'view_records', 'create_records', 'edit_records', 'delete_records',
                 'view_diagnostics', 'create_diagnostics', 'edit_diagnostics', 'delete_diagnostics',
                 'evaluate_students', 'view_results', 'view_reports',
+                'view_periods', 'view_school_days', 'view_parallels',
+                'view_socioeconomic', 'edit_socioeconomic', 'export_socioeconomic',
             ],
         ],
     ];

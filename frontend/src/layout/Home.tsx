@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { Outlet } from 'react-router-dom'
+import { Link, Outlet } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { Languages, Menu, Moon, PanelLeftClose, PanelLeftOpen, Sun } from 'lucide-react'
+import { Activity, Languages, Menu, Moon, PanelLeftClose, PanelLeftOpen, Plus, Sun } from 'lucide-react'
 import Sidebar from '@/layout/Sidebar'
 import UserMenu from '@/layout/UserMenu'
 import { useDarkMode } from '@/shared/hooks/useTheme'
@@ -63,6 +63,14 @@ function Home() {
             </div>
 
             <div className="ed-shell__der">
+              <span className="ed-shell__live">
+                <Activity className="h-3.5 w-3.5" />
+                <span>{t('topbar.live')}</span>
+              </span>
+              <Link to="/students" className="ed-shell__cta">
+                <Plus className="h-4 w-4" />
+                <span className="hidden sm:inline">{t('topbar.new_student')}</span>
+              </Link>
               <button
                 type="button"
                 onClick={toggleLanguage}
