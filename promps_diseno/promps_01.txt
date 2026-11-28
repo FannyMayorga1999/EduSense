@@ -1,0 +1,15 @@
+Actúa como un Senior Frontend & UI/UX Engineer. Vamos a construir un Dashboard administrativo para gestión de reservas de estacionamiento basado en una estética Clean Tech (azul primario #2563EB, superficies oscuras #0B111A para mapas/telemetría, fondo claro #F8FAFC para lectura de datos, tarjetas blancas #FFFFFF con borde #E2E8F0 y radios de 16px).
+
+Si el proyecto ya tiene un stack configurado, respétalo; si está vacío, inicializa con React + TypeScript + Tailwind CSS + Lucide Icons.
+
+Tareas:
+1. Configura los design tokens en Tailwind (colores de marca, estados: libre #10B981, reservado #2563EB, soft-lock #8B5CF6, overstay/crítico #EF4444, advertencia #F59E0B) y tipografía sans-serif geométrica (Inter o Plus Jakarta Sans).
+2. Crea el layout principal del Dashboard (`src/components/layout/DashboardLayout.tsx`) con:
+   - Sidebar colapsable (240px / 72px) con navegación: Resumen en vivo, Reservas, Mapa de Sensores IoT, Métricas y Finanzas, Reportes, Configuración API.
+   - Topbar (64px) con: selector de sede (ej. "QuickPark Central"), selector de rango de fechas (Hoy, 7D, 30D, Personalizado), badge de estado en vivo ("Live • 240 sensores") y botón CTA "+ Nueva reserva".
+   - Sistema de grid responsive de 12 columnas.
+3. Crea los componentes UI base reutilizables: `KpiCard`, `StatusBadge`, `SkeletonCard` y `EmptyState` accionable.
+
+Criterio de aceptación:
+- Layout responsive funcional en desktop y tablet.
+- Sin errores de TypeScript (`tsc --noEmit`).

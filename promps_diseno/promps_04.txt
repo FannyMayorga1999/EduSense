@@ -1,0 +1,20 @@
+Construye el módulo completo de Reportes y Analítica (`src/pages/ReportsPage.tsx`) enfocado en auditoría financiera, ocupación de estacionamiento, cumplimiento de reservas y mantenimiento IoT.
+
+Tareas:
+1. Crea un selector de plantillas predefinidas con 4 tarjetas:
+   - Consolidado Financiero (bruto, neto, comisiones, recargas de billetera, reembolsos).
+   - Eficiencia de Ocupación (rotación por cajón, horas valle vs. pico).
+   - Cumplimiento de Reservas (completadas, canceladas, no-shows, overstays).
+   - Mantenimiento IoT y EV (uptime de sensores, fallas, kWh consumidos).
+2. Implementa un Constructor de Reportes en 3 pasos sin recargar la página:
+   - Paso 1 (Alcance): Multi-select de sedes, zonas (VIP, Techado, Carga EV) y tipos de vehículo.
+   - Paso 2 (Columnas y Agrupación): Checkboxes para métricas y agrupación (`Por hora | Por día | Por tipo de vehículo`).
+   - Paso 3 (Vista previa en vivo): Tabla paginada con las primeras 10 filas antes de exportar.
+3. Implementa la exportación asíncrona (`POST /api/v1/reports/export` con formato `XLSX | CSV | PDF`):
+   - Al recibir `202 Accepted` con `job_id`, muestra un centro de descargas flotante / toast persistente con barra de progreso.
+   - Haz polling a `GET /api/v1/reports/jobs/:jobId` hasta obtener `completed` y muestra el botón de descarga con la `signed_url`.
+4. Crea un modal "Programar reporte recurrente" para configurar envíos automáticos (frecuencia semanal/mensual, día, hora, formato y correos destinatarios).
+
+Criterio de aceptación:
+- Flujo completo navegable en modo mock simulando el progreso asíncrono de generación de archivo (pending -> processing -> completed) y descarga funcional.
+- Verifica build completo sin errores (`npm run build` / `tsc --noEmit`).

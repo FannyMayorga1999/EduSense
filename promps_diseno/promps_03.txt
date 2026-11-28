@@ -1,0 +1,18 @@
+Implementa la vista principal del Dashboard (`src/pages/OverviewDashboard.tsx`) conectada a los hooks de API y telemetría creados en el paso anterior.
+
+Tareas:
+1. Fila superior de 5 KPI Cards usando `KpiCard`:
+   - Tasa de Ocupación (`%` con barra segmentada por umbral: >90% ámbar, >98% rojo) y tooltip con desglose por tipo de vehículo (`car`, `bike`, `truck`, `bus`, `ev_charging`).
+   - Ingresos por Reservas (`USD` con delta porcentual vs. periodo anterior y sparkline).
+   - Tasa de No-Show (`%` con tendencia invertida: bajar es verde).
+   - Tiempo Medio de Estancia (en minutos/horas).
+   - Salud de Sensores IoT (`%` uptime con indicador semáforo).
+   - Mientras carga, muestra `SkeletonCard` con las mismas dimensiones para evitar Layout Shift.
+2. Sección central dividida en 2 columnas (65% / 35%):
+   - Izquierda: Gráfico interactivo (Recharts o Chart.js) de Ocupación vs. Capacidad por hora superpuesto con la curva de Reservas confirmadas. Al hacer click en una franja horaria, filtra el listado inferior.
+   - Derecha: Panel "Actividad en Vivo" alimentado por `useLiveTelemetry`, mostrando entradas/salidas por placa, bloqueos temporales (`soft-lock` 5 min en púrpura) y alertas prioritarias de `overstay`.
+3. En cada alerta de `overstay` (vehículo excedido con reserva entrante próxima), incluye 2 botones de acción rápida: "Reasignar cajón" y "Notificar tarifa extra", conectados al endpoint de estado con feedback mediante toast.
+4. Tabla inferior paginada de reservas activas con búsqueda por placa (debounce 300ms) y filtro por `VehicleType` y `ReservationStatus`, usando `EmptyState` si no hay resultados.
+
+Criterio de aceptación:
+- Todos los estados (loading skeleton, error con reintento, empty state y datos reales/mock) están cubiertos y accesibles (contraste AA y etiquetas textuales además de color).

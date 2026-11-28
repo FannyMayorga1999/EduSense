@@ -1,0 +1,20 @@
+Sobre el proyecto actual, implementa la capa completa de tipos TypeScript, consumo de API REST y suscripción en tiempo real para el dashboard de reservas de estacionamiento.
+
+Tareas:
+1. Crea `src/types/parking.ts` con interfaces estrictas para:
+   - `VehicleType`: `'car' | 'bike' | 'truck' | 'bus' | 'ev_charging'`
+   - `ReservationStatus`: `'pending' | 'soft_lock' | 'active' | 'completed' | 'no_show' | 'overstay' | 'cancelled'`
+   - `DashboardMetricsResponse` (incluyendo `occupancy_rate`, `revenue_total`, `active_reservations`, `no_show_rate`, `avg_stay_minutes`, `sensor_uptime_pct` y `breakdown_by_vehicle`).
+   - `TelemetryEvent` (`spot.occupied`, `spot.freed`, `sensor.offline`, `reservation.overstay`).
+2. Crea el cliente HTTP en `src/services/apiClient.ts` con manejo explícito de:
+   - `401/403` (disparar evento de reautenticación sin perder filtros de la URL).
+   - `409 Conflict` (para colisiones de reserva al hacer check-in).
+   - `429 Too Many Requests` (exponer `retryAfter` para bloquear refrescos manuales).
+3. Implementa hooks con TanStack Query (o SWR) en `src/hooks/useDashboardMetrics.ts` y `src/hooks/useReservations.ts` con:
+   - `staleTime: 60_000` y revalidación en segundo plano.
+   - Mutación con Optimistic UI y rollback automático en `PATCH /api/v1/reservations/:id/status`.
+4. Implementa `src/hooks/useLiveTelemetry.ts` usando WebSocket (`WSS /ws/v1/sites/:siteId/telemetry`) con reconexión exponencial y fallback automático a polling cada 15s si el socket falla, exponiendo el estado de conexión (`connected | reconnecting | polling_fallback`) para mostrarlo en la Topbar.
+5. Incluye un modo mock (`VITE_USE_MOCKS=true` o similar) con datos realistas para poder probar toda la UI sin backend levantado.
+
+Criterio de aceptación:
+- El estado de conexión en vivo cambia dinámicamente en la Topbar y las mutaciones manejan rollback ante errores 409.
